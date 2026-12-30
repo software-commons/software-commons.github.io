@@ -72,6 +72,8 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual(page.elements("main")[0]["tabindex"], "-1")
                 self.assertTrue(all("alt" in a for a in page.elements("img")))
                 self.assertFalse(page.elements("script"))
+                self.assertEqual(page.links.count(
+                    "https://github.com/software-commons/software-commons.github.io/blob/main/NOTICE"), 1)
                 self.assertTrue(any("script-src 'none'" in m.get("content", "") for m in page.elements("meta")))
                 self.assertIn("/directory/", [a["href"] for a in page.elements("a")])
 
