@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Project directory · Software Commons</title>
+  <meta name="description" content="Browse all 29 Software Commons indexes and five supporting projects by topic, with scope, dependencies, reviewed versions and links to current guides and releases.">
+  <meta name="theme-color" content="#00164d">
+  <link rel="canonical" href="https://software-commons.github.io/directory/">
+  <link rel="icon" href="/emblem.png" type="image/png">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/directory/style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="/">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 40 40"><path fill="#ffd371" d="M20 0C22 16 24 18 40 20 24 22 22 24 20 40 18 24 16 22 0 20 16 18 18 16 20 0Z"/></svg>
+        Software Commons
+      </a>
+      <div class="links">
+        <a href="/#indexes">Indexes</a>
+        <a href="/#projects">Projects</a>
+        <a href="/directory/" aria-current="page">Directory</a>
+        <a class="link" href="https://github.com/software-commons">GitHub <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+      </div>
+    </nav>
+    <div class="wrap masthead">
+      <div>
+        <p class="kicker">29 indexes · 5 supporting projects</p>
+        <h1>Project directory</h1>
+      </div>
+      <p>Choose a project to see what it covers, where it gets its inputs and how to use it. Follow the current guide for setup and the releases link for available downloads.</p>
+    </div>
+  </header>
+  <main class="wrap directory" id="main" tabindex="-1">
+    <div>
+      <nav id="topics" tabindex="-1" aria-label="Browse by topic">
+        <p class="kicker">Browse by topic</p>
+        <div>
+{{topics}}
+        </div>
+      </nav>
+    </div>
+    <div>
+      <p class="source-note">Stages reflect the <a href="{{docs}}/DOMAIN_CATALOG.md">30 December 2026 catalogue review</a>.
+        A draft or candidate may have no published release. Inputs are proposed for each stated output. Conditional inputs are required when the question calls for them.</p>
+{{sections}}
+    </div>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <span>Software Commons</span>
+      <a href="/">Home</a>
+      <a href="{{docs}}/KNOWLEDGE_ARCHITECTURE.md">Knowledge architecture</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Project directory · Software Commons</title>
+  <meta name="description" content="Browse all 29 Software Commons indexes and five supporting projects by topic, with scope, dependencies, reviewed versions and links to current guides and releases.">
+  <meta name="theme-color" content="#00164d">
+  <link rel="canonical" href="https://software-commons.github.io/directory/">
+  <link rel="icon" href="/emblem.png" type="image/png">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/directory/style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="/">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 40 40"><path fill="#ffd371" d="M20 0C22 16 24 18 40 20 24 22 22 24 20 40 18 24 16 22 0 20 16 18 18 16 20 0Z"/></svg>
+        Software Commons
+      </a>
+      <div class="links">
+        <a href="/#indexes">Indexes</a>
+        <a href="/#projects">Projects</a>
+        <a href="/directory/" aria-current="page">Directory</a>
+        <a class="link" href="https://github.com/software-commons">GitHub <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+      </div>
+    </nav>
+    <div class="wrap masthead">
+      <div>
+        <p class="kicker">29 indexes · 5 supporting projects</p>
+        <h1>Project directory</h1>
+      </div>
+      <p>Choose a project to see what it covers, where it gets its inputs and how to use it. Follow the current guide for setup and the releases link for available downloads.</p>
+    </div>
+  </header>
+  <main class="wrap directory" id="main" tabindex="-1">
+    <div>
+      <nav id="topics" tabindex="-1" aria-label="Browse by topic">
+        <p class="kicker">Browse by topic</p>
+        <div>
+          <a href="#human">Human <span>3</span></a>
+          <a href="#purpose-and-activity">Purpose and activity <span>5</span></a>
+          <a href="#interaction">Interaction <span>3</span></a>
+          <a href="#information">Information <span>4</span></a>
+          <a href="#computation">Computation <span>3</span></a>
+          <a href="#software">Software <span>4</span></a>
+          <a href="#execution-environment">Execution environment <span>3</span></a>
+          <a href="#measurement-and-evidence">Measurement and evidence <span>2</span></a>
+          <a href="#constraints-and-consequences">Constraints and consequences <span>2</span></a>
+          <a href="#supporting-repositories">Supporting repositories <span>5</span></a>
+        </div>
+      </nav>
+    </div>
+    <div>
+      <p class="source-note">Stages reflect the <a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DOMAIN_CATALOG.md">30 December 2026 catalogue review</a>.
+        A draft or candidate may have no published release. Inputs are proposed for each stated output. Conditional inputs are required when the question calls for them.</p>
+      <section id="human" aria-labelledby="human-title">
+        <h2 id="human-title">Human</h2>
+        <ul>
+        <li id="perception-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Perception Index</span>
+              <span class="purpose">Detect or distinguish a signal</span>
+              <span class="stage">Draft 0.4, access gaps</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/perception-index">perception-index</a></p>
+                <p>Outside scope · Interpretation</p>
+                <p><a href="https://github.com/software-commons/perception-index/blob/65657693d807b80d417facb91e467bf3246970f9/README.md" aria-label="Reviewed snapshot of Perception Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>signal, channel, threshold protocol</strong></p>
+                <p class="peers"><span>When relevant</span> <a href="#measurement-index">Measurement</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/perception-index/blob/main/README.md" aria-label="Current guide for Perception Index">Current guide</a>
+                  <a href="https://github.com/software-commons/perception-index/releases" aria-label="Releases for Perception Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="cognition-and-affect-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Cognition and Affect Index</span>
+              <span class="purpose">Interpret a warning or describe a reported response</span>
+              <span class="stage">Reviewed draft, measurement deferred</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/cognition-and-affect-index">cognition-and-affect-index</a></p>
+                <p>Outside scope · Sensory access and movement</p>
+                <p><a href="https://github.com/software-commons/cognition-and-affect-index/blob/6e84d243966d5ab180c677f14fb39df45704691b/README.md" aria-label="Reviewed snapshot of Cognition and Affect Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>construct, instrument, response</strong></p>
+                <p class="peers"><span>When relevant</span> <a href="#measurement-index">Measurement</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/cognition-and-affect-index/blob/main/README.md" aria-label="Current guide for Cognition and Affect Index">Current guide</a>
+                  <a href="https://github.com/software-commons/cognition-and-affect-index/releases" aria-label="Releases for Cognition and Affect Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="motor-control-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Motor Control Index</span>
+              <span class="purpose">Describe movement execution and adaptation</span>
+              <span class="stage">Research draft 0.3</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/motor-control-index">motor-control-index</a></p>
+                <p>Outside scope · Intended action</p>
+                <p><a href="https://github.com/software-commons/motor-control-index/blob/ed0af58caba0b995cb284f6b5437c90bd56119e2/README.md" aria-label="Reviewed snapshot of Motor Control Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>effector, target, onset</strong></p>
+                <p class="peers"><span>When relevant</span> <a href="#measurement-index">Measurement</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/motor-control-index/blob/main/README.md" aria-label="Current guide for Motor Control Index">Current guide</a>
+                  <a href="https://github.com/software-commons/motor-control-index/releases" aria-label="Releases for Motor Control Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        </ul>
+        <a class="back" href="#topics">Back to topics ↑</a>
+      </section>
+      <section id="purpose-and-activity" aria-labelledby="purpose-and-activity-title">
+        <h2 id="purpose-and-activity-title">Purpose and activity</h2>
+        <ul>
+        <li id="context-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Context Index</span>
+              <span class="purpose">Define populations, roles and applicability</span>
+              <span class="stage">1.0 RC3</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/context-index">context-index</a></p>
+                <p>Outside scope · Private scenarios</p>
+                <p><a href="https://github.com/software-commons/context-index/blob/d8dbcecc21fb7067f9761d4f51238e64e83234a2/README.md" aria-label="Reviewed snapshot of Context Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>No required peer index in the reviewed dependency register.</p>
+                <p class="destinations"><a href="https://github.com/software-commons/context-index/blob/main/README.md" aria-label="Current guide for Context Index">Current guide</a>
+                  <a href="https://github.com/software-commons/context-index/releases" aria-label="Releases for Context Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="task-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Task Index</span>
+              <span class="purpose">State a goal, business object and success condition</span>
+              <span class="stage">1.0.2 candidate</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/task-index">task-index</a></p>
+                <p>Outside scope · Sequence</p>
+                <p><a href="https://github.com/software-commons/task-index/blob/3da046fa0b6f36713d5c8249a8edeac4a4891067/README.md" aria-label="Reviewed snapshot of Task Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>No required peer index in the reviewed dependency register.</p>
+                <p class="destinations"><a href="https://github.com/software-commons/task-index/blob/main/README.md" aria-label="Current guide for Task Index">Current guide</a>
+                  <a href="https://github.com/software-commons/task-index/releases" aria-label="Releases for Task Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="workflow-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Workflow Index</span>
+              <span class="purpose">Bind steps, alternatives and handoffs</span>
+              <span class="stage">Planned</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/workflow-index">workflow-index</a></p>
+                <p>Outside scope · Vendor choice</p>
+                <p><a href="https://github.com/software-commons/workflow-index/blob/fcc5ec1de9424a6426b3cbc9f73f28a751e4396b/README.md" aria-label="Reviewed snapshot of Workflow Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>capability-bound process</strong></p>
+                <p class="peers"><span>Required</span> <a href="#capability-index">Capability</a> <a href="#task-index">Task</a></p>
+                <p class="peers"><span>When relevant</span> <a href="#context-index">Context</a> <a href="#engineering-practice-index">Engineering Practice</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/workflow-index/blob/main/README.md" aria-label="Current guide for Workflow Index">Current guide</a>
+                  <a href="https://github.com/software-commons/workflow-index/releases" aria-label="Releases for Workflow Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="workload-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Workload Index</span>
+              <span class="purpose">Describe volume, mix and timing</span>
+              <span class="stage">Planned</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/workload-index">workload-index</a></p>
+                <p>Outside scope · Observed prevalence</p>
+                <p><a href="https://github.com/software-commons/workload-index/blob/eea3a7e27bdb8e236f86debb5d959a0ca724b244/README.md" aria-label="Reviewed snapshot of Workload Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>quantified task profile</strong></p>
+                <p class="peers"><span>Required</span> <a href="#measurement-index">Measurement</a> <a href="#task-index">Task</a></p>
+                <p class="peers"><span>When relevant</span> <a href="#context-index">Context</a> <a href="#workflow-index">Workflow</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/workload-index/blob/main/README.md" aria-label="Current guide for Workload Index">Current guide</a>
+                  <a href="https://github.com/software-commons/workload-index/releases" aria-label="Releases for Workload Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="engineering-practice-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Engineering Practice Index</span>
+              <span class="purpose">Describe reusable engineering procedures</span>
+              <span class="stage">Planned</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/engineering-practice-index">engineering-practice-index</a></p>
+                <p>Outside scope · Local assignments</p>
+                <p><a href="https://github.com/software-commons/engineering-practice-index/blob/95e7fa511c6d2cb501bdf9d0de13357a2ece0e4c/README.md" aria-label="Reviewed snapshot of Engineering Practice Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>No required peer index in the reviewed dependency register.</p>
+                <p class="destinations"><a href="https://github.com/software-commons/engineering-practice-index/blob/main/README.md" aria-label="Current guide for Engineering Practice Index">Current guide</a>
+                  <a href="https://github.com/software-commons/engineering-practice-index/releases" aria-label="Releases for Engineering Practice Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        </ul>
+        <a class="back" href="#topics">Back to topics ↑</a>
+      </section>
+      <section id="interaction" aria-labelledby="interaction-title">
+        <h2 id="interaction-title">Interaction</h2>
+        <ul>
+        <li id="interaction-pattern-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Interaction Pattern Index</span>
+              <span class="purpose">Describe action and feedback alternatives</span>
+              <span class="stage">Planned</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/interaction-pattern-index">interaction-pattern-index</a></p>
+                <p>Outside scope · Human effects</p>
+                <p><a href="https://github.com/software-commons/interaction-pattern-index/blob/936c808ce4e1e3254067200e86ddf8766abfcd08/README.md" aria-label="Reviewed snapshot of Interaction Pattern Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>action, state, feedback</strong></p>
+                <p class="peers"><span>When relevant</span> <a href="#motor-control-index">Motor Control</a> <a href="#perception-index">Perception</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/interaction-pattern-index/blob/main/README.md" aria-label="Current guide for Interaction Pattern Index">Current guide</a>
+                  <a href="https://github.com/software-commons/interaction-pattern-index/releases" aria-label="Releases for Interaction Pattern Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="software-interface-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Software Interface Index</span>
+              <span class="purpose">Specify callable commands and APIs</span>
+              <span class="stage">Planned</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/software-interface-index">software-interface-index</a></p>
+                <p>Outside scope · Product availability</p>
+                <p><a href="https://github.com/software-commons/software-interface-index/blob/340b51d6c8950c9c108a5c106ab13e746e047ad9/README.md" aria-label="Reviewed snapshot of Software Interface Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>entry point, signature, effect</strong></p>
+                <p class="peers"><span>When relevant</span> <a href="#capability-index">Capability</a> <a href="#language-index">Language</a> <a href="#protocol-index">Protocol</a> <a href="#software-index">Software</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/software-interface-index/blob/main/README.md" aria-label="Current guide for Software Interface Index">Current guide</a>
+                  <a href="https://github.com/software-commons/software-interface-index/releases" aria-label="Releases for Software Interface Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="instructional-method-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Instructional Method Index</span>
+              <span class="purpose">Describe teaching and retraining procedures</span>
+              <span class="stage">Planned</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/instructional-method-index">instructional-method-index</a></p>
+                <p>Outside scope · Efficacy</p>
+                <p><a href="https://github.com/software-commons/instructional-method-index/blob/7b1cd2678702f88e0a355b1ca9c1996368dea240/README.md" aria-label="Reviewed snapshot of Instructional Method Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>practice schedule and prompts</strong></p>
+                <p class="peers"><span>When relevant</span> <a href="#cognition-and-affect-index">Cognition and Affect</a> <a href="#interaction-pattern-index">Interaction Pattern</a> <a href="#task-index">Task</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/instructional-method-index/blob/main/README.md" aria-label="Current guide for Instructional Method Index">Current guide</a>
+                  <a href="https://github.com/software-commons/instructional-method-index/releases" aria-label="Releases for Instructional Method Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        </ul>
+        <a class="back" href="#topics">Back to topics ↑</a>
+      </section>
+      <section id="information" aria-labelledby="information-title">
+        <h2 id="information-title">Information</h2>
+        <ul>
+        <li id="format-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Format Index</span>
+              <span class="purpose">Define encoding and representability</span>
+              <span class="stage">Nine-profile candidate</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/format-index">format-index</a></p>
+                <p>Outside scope · Business purpose</p>
+                <p><a href="https://github.com/software-commons/format-index/blob/d0c6f10981ee5f9840d2cd73ae638d1461150656/README.md" aria-label="Reviewed snapshot of Format Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>encoding profile</strong></p>
+                <p class="peers"><span>When relevant</span> <a href="#data-model-index">Data Model</a> <a href="#specification-index">Specification</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/format-index/blob/main/README.md" aria-label="Current guide for Format Index">Current guide</a>
+                  <a href="https://github.com/software-commons/format-index/releases" aria-label="Releases for Format Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="protocol-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Protocol Index</span>
+              <span class="purpose">Define exchange states and messages</span>
+              <span class="stage">Development controls</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/protocol-index">protocol-index</a></p>
+                <p>Outside scope · Endpoint support</p>
+                <p><a href="https://github.com/software-commons/protocol-index/blob/6620bf6972726920b5f757c0943d9270450ff38d/README.md" aria-label="Reviewed snapshot of Protocol Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>exchange profile</strong></p>
+                <p class="peers"><span>When relevant</span> <a href="#format-index">Format</a> <a href="#specification-index">Specification</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/protocol-index/blob/main/README.md" aria-label="Current guide for Protocol Index">Current guide</a>
+                  <a href="https://github.com/software-commons/protocol-index/releases" aria-label="Releases for Protocol Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="specification-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Specification Index</span>
+              <span class="purpose">Identify sources, editions and governing actions</span>
+              <span class="stage">1.0 candidate</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/specification-index">specification-index</a></p>
+                <p>Outside scope · Subject interpretation</p>
+                <p><a href="https://github.com/software-commons/specification-index/blob/ec126da3693ce45d0a89008e342fd69fa945f54e/README.md" aria-label="Reviewed snapshot of Specification Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>No required peer index in the reviewed dependency register.</p>
+                <p class="destinations"><a href="https://github.com/software-commons/specification-index/blob/main/README.md" aria-label="Current guide for Specification Index">Current guide</a>
+                  <a href="https://github.com/software-commons/specification-index/releases" aria-label="Releases for Specification Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="data-model-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Data Model Index</span>
+              <span class="purpose">Define logical information constraints</span>
+              <span class="stage">Planned</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/data-model-index">data-model-index</a></p>
+                <p>Outside scope · Serialization</p>
+                <p><a href="https://github.com/software-commons/data-model-index/blob/125fb93618111d57253015d4be6cbade071b0073/README.md" aria-label="Reviewed snapshot of Data Model Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>No required peer index in the reviewed dependency register.</p>
+                <p class="destinations"><a href="https://github.com/software-commons/data-model-index/blob/main/README.md" aria-label="Current guide for Data Model Index">Current guide</a>
+                  <a href="https://github.com/software-commons/data-model-index/releases" aria-label="Releases for Data Model Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        </ul>
+        <a class="back" href="#topics">Back to topics ↑</a>
+      </section>
+      <section id="computation" aria-labelledby="computation-title">
+        <h2 id="computation-title">Computation</h2>
+        <ul>
+        <li id="computing-concept-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Computing Concept Index</span>
+              <span class="purpose">Define recurring technical meanings</span>
+              <span class="stage">1.0.1 candidate</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/computing-concept-index">computing-concept-index</a></p>
+                <p>Outside scope · Universal ontology</p>
+                <p><a href="https://github.com/software-commons/computing-concept-index/blob/2ea2370a8747955fb3195f6f3682a4c042a84258/README.md" aria-label="Reviewed snapshot of Computing Concept Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>No required peer index in the reviewed dependency register.</p>
+                <p class="destinations"><a href="https://github.com/software-commons/computing-concept-index/blob/main/README.md" aria-label="Current guide for Computing Concept Index">Current guide</a>
+                  <a href="https://github.com/software-commons/computing-concept-index/releases" aria-label="Releases for Computing Concept Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="language-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Language Index</span>
+              <span class="purpose">Define language editions and semantics</span>
+              <span class="stage">Registry and research</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/language-index">language-index</a></p>
+                <p>Outside scope · Engine behavior</p>
+                <p><a href="https://github.com/software-commons/language-index/blob/fb4873aff55927076e4a651467c1e438cf88a926/README.md" aria-label="Reviewed snapshot of Language Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>edition profile</strong></p>
+                <p class="peers"><span>When relevant</span> <a href="#computing-concept-index">Computing Concept</a> <a href="#measurement-index">Measurement</a> <a href="#specification-index">Specification</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/language-index/blob/main/README.md" aria-label="Current guide for Language Index">Current guide</a>
+                  <a href="https://github.com/software-commons/language-index/releases" aria-label="Releases for Language Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="algorithm-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Algorithm Index</span>
+              <span class="purpose">Define abstract operations and bounds</span>
+              <span class="stage">Planned</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/algorithm-index">algorithm-index</a></p>
+                <p>Outside scope · Timings</p>
+                <p><a href="https://github.com/software-commons/algorithm-index/blob/cfc860211fcddb1d8d79f0ccf65f3ab21b108d7f/README.md" aria-label="Reviewed snapshot of Algorithm Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>No required peer index in the reviewed dependency register.</p>
+                <p class="destinations"><a href="https://github.com/software-commons/algorithm-index/blob/main/README.md" aria-label="Current guide for Algorithm Index">Current guide</a>
+                  <a href="https://github.com/software-commons/algorithm-index/releases" aria-label="Releases for Algorithm Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        </ul>
+        <a class="back" href="#topics">Back to topics ↑</a>
+      </section>
+      <section id="software" aria-labelledby="software-title">
+        <h2 id="software-title">Software</h2>
+        <ul>
+        <li id="capability-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Capability Index</span>
+              <span class="purpose">Define a required or offered operation</span>
+              <span class="stage">Planned</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/capability-index">capability-index</a></p>
+                <p>Outside scope · Named support</p>
+                <p><a href="https://github.com/software-commons/capability-index/blob/69b7e2ff2dadeb1d0171726ced840e93bef1aa56/README.md" aria-label="Reviewed snapshot of Capability Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>operation definition</strong></p>
+                <p class="peers"><span>When relevant</span> <a href="#computing-concept-index">Computing Concept</a> <a href="#measurement-index">Measurement</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/capability-index/blob/main/README.md" aria-label="Current guide for Capability Index">Current guide</a>
+                  <a href="https://github.com/software-commons/capability-index/releases" aria-label="Releases for Capability Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="software-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Software Index</span>
+              <span class="purpose">Identify products and offered configurations</span>
+              <span class="stage">Planned</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/software-index">software-index</a></p>
+                <p>Outside scope · Observed use</p>
+                <p><a href="https://github.com/software-commons/software-index/blob/44a19d8707659df4472aa839d4830566ecab2612/README.md" aria-label="Reviewed snapshot of Software Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>product support declaration</strong></p>
+                <p class="peers"><span>Required</span> <a href="#capability-index">Capability</a></p>
+                <p class="peers"><span>When relevant</span> <a href="#language-index">Language</a> <a href="#license-index">License</a> <a href="#software-design-index">Software Design</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/software-index/blob/main/README.md" aria-label="Current guide for Software Index">Current guide</a>
+                  <a href="https://github.com/software-commons/software-index/releases" aria-label="Releases for Software Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="integration-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Integration Index</span>
+              <span class="purpose">Describe a directional compatibility edge</span>
+              <span class="stage">Planned</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/integration-index">integration-index</a></p>
+                <p>Outside scope · End-to-end feasibility</p>
+                <p><a href="https://github.com/software-commons/integration-index/blob/765e073a5818fc263eadf590d89fdc1f16434bec/README.md" aria-label="Reviewed snapshot of Integration Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>endpoint link</strong></p>
+                <p class="peers"><span>Required</span> <a href="#capability-index">Capability</a> <a href="#software-index">Software</a></p>
+                <p class="peers"><span>When relevant</span> <a href="#failure-index">Failure</a> <a href="#format-index">Format</a> <a href="#platform-index">Platform</a> <a href="#protocol-index">Protocol</a> <a href="#runtime-index">Runtime</a> <a href="#software-interface-index">Software Interface</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/integration-index/blob/main/README.md" aria-label="Current guide for Integration Index">Current guide</a>
+                  <a href="https://github.com/software-commons/integration-index/releases" aria-label="Releases for Integration Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="software-design-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Software Design Index</span>
+              <span class="purpose">Organize responsibilities and state</span>
+              <span class="stage">Planned</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/software-design-index">software-design-index</a></p>
+                <p>Outside scope · Team process</p>
+                <p><a href="https://github.com/software-commons/software-design-index/blob/f4e63c445f2c90130c00459fd0ecf43857b7f173/README.md" aria-label="Reviewed snapshot of Software Design Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>pattern, role, dependency</strong></p>
+                <p class="peers"><span>When relevant</span> <a href="#algorithm-index">Algorithm</a> <a href="#data-model-index">Data Model</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/software-design-index/blob/main/README.md" aria-label="Current guide for Software Design Index">Current guide</a>
+                  <a href="https://github.com/software-commons/software-design-index/releases" aria-label="Releases for Software Design Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        </ul>
+        <a class="back" href="#topics">Back to topics ↑</a>
+      </section>
+      <section id="execution-environment" aria-labelledby="execution-environment-title">
+        <h2 id="execution-environment-title">Execution environment</h2>
+        <ul>
+        <li id="platform-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Platform Index</span>
+              <span class="purpose">Identify OS, ISA and target profiles</span>
+              <span class="stage">1.1 internal candidate</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/platform-index">platform-index</a></p>
+                <p>Outside scope · Device census</p>
+                <p><a href="https://github.com/software-commons/platform-index/blob/0bb8ccd2ce584e677247a37ec0a5c2fcb77aa4a9/README.md" aria-label="Reviewed snapshot of Platform Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>environment profile</strong></p>
+                <p class="peers"><span>When relevant</span> <a href="#specification-index">Specification</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/platform-index/blob/main/README.md" aria-label="Current guide for Platform Index">Current guide</a>
+                  <a href="https://github.com/software-commons/platform-index/releases" aria-label="Releases for Platform Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="runtime-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Runtime Index</span>
+              <span class="purpose">Describe a concrete execution contract</span>
+              <span class="stage">Planned</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/runtime-index">runtime-index</a></p>
+                <p>Outside scope · Engine marketing</p>
+                <p><a href="https://github.com/software-commons/runtime-index/blob/54abd0766a3a11b2cb2df973a569cfe548aaf802/README.md" aria-label="Reviewed snapshot of Runtime Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>execution target</strong></p>
+                <p class="peers"><span>Required</span> <a href="#language-index">Language</a> <a href="#platform-index">Platform</a> <a href="#software-index">Software</a></p>
+                <p class="peers"><span>When relevant</span> <a href="#computer-architecture-index">Computer Architecture</a> <a href="#computing-concept-index">Computing Concept</a> <a href="#specification-index">Specification</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/runtime-index/blob/main/README.md" aria-label="Current guide for Runtime Index">Current guide</a>
+                  <a href="https://github.com/software-commons/runtime-index/releases" aria-label="Releases for Runtime Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="computer-architecture-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Computer Architecture Index</span>
+              <span class="purpose">Describe execution and memory mechanisms</span>
+              <span class="stage">Planned</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/computer-architecture-index">computer-architecture-index</a></p>
+                <p>Outside scope · ISA identity</p>
+                <p><a href="https://github.com/software-commons/computer-architecture-index/blob/2efd332689500522f9e312a6c80dbd6902171edc/README.md" aria-label="Reviewed snapshot of Computer Architecture Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>cache, set, mapping</strong></p>
+                <p class="peers"><span>When relevant</span> <a href="#platform-index">Platform</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/computer-architecture-index/blob/main/README.md" aria-label="Current guide for Computer Architecture Index">Current guide</a>
+                  <a href="https://github.com/software-commons/computer-architecture-index/releases" aria-label="Releases for Computer Architecture Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        </ul>
+        <a class="back" href="#topics">Back to topics ↑</a>
+      </section>
+      <section id="measurement-and-evidence" aria-labelledby="measurement-and-evidence-title">
+        <h2 id="measurement-and-evidence-title">Measurement and evidence</h2>
+        <ul>
+        <li id="measurement-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Measurement Index</span>
+              <span class="purpose">Define shared scales, methods and comparison conditions</span>
+              <span class="stage">Offline rehearsal</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/measurement-index">measurement-index</a></p>
+                <p>Outside scope · Domain-specific judgments</p>
+                <p><a href="https://github.com/software-commons/measurement-index/blob/51f406c60d18f6afc6c37fa46233d7b82c5ef79e/README.md" aria-label="Reviewed snapshot of Measurement Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>No required peer index in the reviewed dependency register.</p>
+                <p class="destinations"><a href="https://github.com/software-commons/measurement-index/blob/main/README.md" aria-label="Current guide for Measurement Index">Current guide</a>
+                  <a href="https://github.com/software-commons/measurement-index/releases" aria-label="Releases for Measurement Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="observation-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Observation Index</span>
+              <span class="purpose">Record scoped results and time series</span>
+              <span class="stage">Planned</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/observation-index">observation-index</a></p>
+                <p>Outside scope · Forecasts</p>
+                <p><a href="https://github.com/software-commons/observation-index/blob/a5f5525b9e38b5496b88f160ac09eeb4d68105c7/README.md" aria-label="Reviewed snapshot of Observation Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>comparable series</strong></p>
+                <p class="peers"><span>Required</span> <a href="#measurement-index">Measurement</a></p>
+                <p class="peers"><span>When relevant</span> <a href="#algorithm-index">Algorithm</a> <a href="#capability-index">Capability</a> <a href="#computer-architecture-index">Computer Architecture</a> <a href="#context-index">Context</a> <a href="#data-model-index">Data Model</a> <a href="#engineering-practice-index">Engineering Practice</a> <a href="#failure-index">Failure</a> <a href="#instructional-method-index">Instructional Method</a> <a href="#integration-index">Integration</a> <a href="#interaction-pattern-index">Interaction Pattern</a> <a href="#language-index">Language</a> <a href="#platform-index">Platform</a> <a href="#runtime-index">Runtime</a> <a href="#software-index">Software</a> <a href="#software-design-index">Software Design</a> <a href="#software-interface-index">Software Interface</a> <a href="#task-index">Task</a> <a href="#workflow-index">Workflow</a> <a href="#workload-index">Workload</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/observation-index/blob/main/README.md" aria-label="Current guide for Observation Index">Current guide</a>
+                  <a href="https://github.com/software-commons/observation-index/releases" aria-label="Releases for Observation Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        </ul>
+        <a class="back" href="#topics">Back to topics ↑</a>
+      </section>
+      <section id="constraints-and-consequences" aria-labelledby="constraints-and-consequences-title">
+        <h2 id="constraints-and-consequences-title">Constraints and consequences</h2>
+        <ul>
+        <li id="license-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">License Index</span>
+              <span class="purpose">Identify terms, exceptions and composition conditions</span>
+              <span class="stage">0.2.107-rc2 candidate</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/license-index">license-index</a></p>
+                <p>Outside scope · Personal legal decisions</p>
+                <p><a href="https://github.com/software-commons/license-index/blob/3033daa6e6edb54ed4ca6e61ed7bb1dc688dd997/README.md" aria-label="Reviewed snapshot of License Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>The interpretation adapter uses <a href="#commons-engine">Commons Engine</a>.</p>
+                <p class="destinations"><a href="https://github.com/software-commons/license-index/blob/main/README.md" aria-label="Current guide for License Index">Current guide</a>
+                  <a href="https://github.com/software-commons/license-index/releases" aria-label="Releases for License Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="failure-index" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Failure Index</span>
+              <span class="purpose">Classify possible breakdowns and consequences</span>
+              <span class="stage">Planned</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/failure-index">failure-index</a></p>
+                <p>Outside scope · Occurrence rates</p>
+                <p><a href="https://github.com/software-commons/failure-index/blob/d801483611c2c19ec05ad3fbe24921f3caeb60d1/README.md" aria-label="Reviewed snapshot of Failure Index">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>failure mode</strong></p>
+                <p class="peers"><span>When relevant</span> <a href="#capability-index">Capability</a> <a href="#computing-concept-index">Computing Concept</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/failure-index/blob/main/README.md" aria-label="Current guide for Failure Index">Current guide</a>
+                  <a href="https://github.com/software-commons/failure-index/releases" aria-label="Releases for Failure Index">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        </ul>
+        <a class="back" href="#topics">Back to topics ↑</a>
+      </section>
+      <section id="supporting-repositories" aria-labelledby="supporting-repositories-title">
+        <h2 id="supporting-repositories-title">Supporting repositories</h2>
+        <ul>
+        <li id="standards" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Organization standards</span>
+              <span class="purpose">Governance, shared standards and checks</span>
+              <span class="stage">Maintained</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/.github">.github</a></p>
+                <p>Outside scope · Domain facts</p>
+                <p><a href="https://github.com/software-commons/.github/blob/2db0a594e7dbc50c62659c9e306e9c2e3c48a0da/README.md" aria-label="Reviewed snapshot of Organization standards">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>No required peer index in the reviewed dependency register.</p>
+                <p class="destinations"><a href="https://github.com/software-commons/.github/blob/main/README.md" aria-label="Current guide for Organization standards">Current guide</a>
+                  <a href="https://github.com/software-commons/.github/tags" aria-label="Version tags for Organization standards">Version tags</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="commons-engine" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Commons Engine</span>
+              <span class="purpose">Common offline interpreter</span>
+              <span class="stage">1.2 implementation</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/commons-engine">commons-engine</a></p>
+                <p>Outside scope · Domain truth</p>
+                <p><a href="https://github.com/software-commons/commons-engine/blob/f78724c304f74891230c23a2dd97065633d2f528/README.md" aria-label="Reviewed snapshot of Commons Engine">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>No required peer index in the reviewed dependency register.</p>
+                <p class="destinations"><a href="https://github.com/software-commons/commons-engine/blob/main/README.md" aria-label="Current guide for Commons Engine">Current guide</a>
+                  <a href="https://github.com/software-commons/commons-engine/releases" aria-label="Releases for Commons Engine">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="software-atlas" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Software Atlas</span>
+              <span class="purpose">Analytical consumer for selection and improvement</span>
+              <span class="stage">Proposal only</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/software-atlas">software-atlas</a></p>
+                <p>Outside scope · Canonical records</p>
+                <p><a href="https://github.com/software-commons/software-atlas/blob/d092fc25636849cd92de3e531c5a8cd328ad9292/README.md" aria-label="Reviewed snapshot of Software Atlas">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Inputs for <strong>combined scenario comparison</strong></p>
+                <p class="peers"><span>Required</span> <a href="#capability-index">Capability</a> <a href="#context-index">Context</a> <a href="#measurement-index">Measurement</a> <a href="#observation-index">Observation</a> <a href="#software-index">Software</a> <a href="#task-index">Task</a> <a href="#workflow-index">Workflow</a> <a href="#workload-index">Workload</a></p>
+                <p class="peers"><span>When relevant</span> <a href="#algorithm-index">Algorithm</a> <a href="#cognition-and-affect-index">Cognition and Affect</a> <a href="#computer-architecture-index">Computer Architecture</a> <a href="#computing-concept-index">Computing Concept</a> <a href="#data-model-index">Data Model</a> <a href="#engineering-practice-index">Engineering Practice</a> <a href="#failure-index">Failure</a> <a href="#format-index">Format</a> <a href="#instructional-method-index">Instructional Method</a> <a href="#integration-index">Integration</a> <a href="#interaction-pattern-index">Interaction Pattern</a> <a href="#language-index">Language</a> <a href="#license-index">License</a> <a href="#motor-control-index">Motor Control</a> <a href="#perception-index">Perception</a> <a href="#platform-index">Platform</a> <a href="#protocol-index">Protocol</a> <a href="#runtime-index">Runtime</a> <a href="#software-design-index">Software Design</a> <a href="#software-interface-index">Software Interface</a> <a href="#specification-index">Specification</a></p>
+                <p><a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>
+                <p class="destinations"><a href="https://github.com/software-commons/software-atlas/blob/main/README.md" aria-label="Current guide for Software Atlas">Current guide</a>
+                  <a href="https://github.com/software-commons/software-atlas/releases" aria-label="Releases for Software Atlas">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="license-tools" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">License Tools</span>
+              <span class="purpose">Specialized application for selection and drafting</span>
+              <span class="stage">Development build dev6</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/license-tools">license-tools</a></p>
+                <p>Outside scope · License interpretation authority</p>
+                <p><a href="https://github.com/software-commons/license-tools/blob/4fca53bca5834bc70a3fe077e038ddbb1dd24955/README.md" aria-label="Reviewed snapshot of License Tools">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>Uses <a href="#license-index">License</a> and <a href="#commons-engine">Commons Engine</a> for local interpretation.</p>
+                <p class="destinations"><a href="https://github.com/software-commons/license-tools/blob/main/README.md" aria-label="Current guide for License Tools">Current guide</a>
+                  <a href="https://github.com/software-commons/license-tools/releases" aria-label="Releases for License Tools">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li id="software-commons.github.io" tabindex="-1">
+          <details>
+            <summary>
+              <span class="repo">Software Commons website</span>
+              <span class="purpose">Public presentation and navigation</span>
+              <span class="stage">Static site</span>
+            </summary>
+            <div class="project-info">
+              <div>
+                <p><a href="https://github.com/software-commons/software-commons.github.io">software-commons.github.io</a></p>
+                <p>Outside scope · Architecture maintenance</p>
+                <p><a href="https://github.com/software-commons/software-commons.github.io/blob/c9114165e70637e4a0626dd62e914e1d2f07194e/README.md" aria-label="Reviewed snapshot of Software Commons website">Reviewed snapshot</a></p>
+              </div>
+              <div>
+                <p>No required peer index in the reviewed dependency register.</p>
+                <p class="destinations"><a href="https://github.com/software-commons/software-commons.github.io/blob/main/README.md" aria-label="Current guide for Software Commons website">Current guide</a>
+                  <a href="https://github.com/software-commons/software-commons.github.io/releases" aria-label="Releases for Software Commons website">Releases</a></p>
+              </div>
+            </div>
+          </details>
+        </li>
+        </ul>
+        <a class="back" href="#topics">Back to topics ↑</a>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <span>Software Commons</span>
+      <a href="/">Home</a>
+      <a href="https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/KNOWLEDGE_ARCHITECTURE.md">Knowledge architecture</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

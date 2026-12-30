@@ -105,6 +105,10 @@ ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(
 .catalog h3 svg { color: var(--blue); flex: none; }
 .catalog a:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
 .catalog a:hover { border-color: var(--blue); }
+.browse { display: flex; flex-wrap: wrap; gap: .6rem 2rem; color: var(--blue); }
+.browse a { padding-block: .35rem; }
+.browse a:first-child { font-weight: 650; }
+.browse a:hover { color: var(--ink); }
 details { color: var(--blue); border-block: 1px solid var(--rule); }
 summary { list-style: none; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem; }
 summary::-webkit-details-marker { display: none; }
@@ -141,7 +145,8 @@ article a { color: var(--blue); font-weight: 650; margin-top: auto; }
 }
 @media (max-width: 39rem) {
   .brand { font-size: 1.4rem; }
-  .links { width: 100%; gap: 1.6rem; }
+  .links { width: 100%; flex-wrap: wrap; gap: .4rem clamp(.75rem, 3vw, 1.6rem); }
+  .links a { padding-block: .35rem; }
   .links .link { margin-left: auto; padding: 0; border: 0; }
   .more { grid-template-columns: 1fr; }
 }
