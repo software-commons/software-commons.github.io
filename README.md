@@ -85,3 +85,7 @@ No build tools or sibling repositories are required to serve it.
 4. Confirm the [deployment](https://github.com/software-commons/software-commons.github.io/actions/workflows/pages.yml)
    succeeded and verify the public URL in a fresh browser. To undo a change,
    submit a revert through the same review process.
+
+## License and attribution
+
+For authorized original contributions, [Apache-2.0](LICENSE) covers code and tests. [CC BY 4.0](LICENSE-DATA) covers data and documentation. Credit Software Commons Organization Site contributors and retain individual credits. See [NOTICE](NOTICE) for attribution, exclusions and upstream terms. Existing grants and specific notices remain in effect.
