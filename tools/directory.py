@@ -22,11 +22,57 @@ PROJECTS = {
 }
 # Separately checked material after the catalogue snapshot. Never change a
 # historical stage to accommodate later work in a project's source tree.
+ADOPTIONS = {
+    "capability-index": "24b5951b771ecb27f05228a66086fc325e1b9475",
+    "computer-architecture-index": "2e8c380b7027578b164a970f9c23cb425667c70d",
+    "data-model-index": "adf8b50465b81ddf719f11eb7a128976f1fff50f",
+    "engineering-practice-index": "e16b686dcfa70a92b7b1e5dc61bc02913992b5a7",
+    "failure-index": "c46a7b5552b8d86b1202574853779b0e25f8e0ae",
+    "instructional-method-index": "b6ed71cd7e981bb548083be50447821744a02cff",
+    "integration-index": "a3bad6574db20e1f0953996435624682706aec35",
+    "interaction-pattern-index": "d02f9fd23985fac8225991ff9f7eb62f98d27a62",
+    "observation-index": "dfa4b019e1a58d40348eb84d918f6450cf62ae7e",
+    "runtime-index": "5f15459afb9e5059e3b03519f1a58fea1d810696",
+    "software-design-index": "cf0808d0bfffd089d119e3961f37ffe1616cc432",
+    "software-index": "8085216bc4300142438ac5a3fd8ff00eacc547d3",
+    "software-interface-index": "8e689b1d0ff392cf1b269d352e451df81a126569",
+    "workflow-index": "fc844ad60e7233ded2dfc0a9926ef0a25621406c",
+    "workload-index": "a47e9df4e3280738d92c3bb92a72411328ad5e4b",
+}
 LATER_WORK = {
-    "algorithm-index": ("d43a5aa8868a519a04fd5e1fa9917cefe59361e7", "research/sorting.md",
-                        "Sorting research"),
-    "protocol-index": ("633d63077f248300f9b7ad0d10e46ce8cbc8c4da", "README.md",
-                       "Invoice exchange candidate"),
+    **{repo: ((revision, "ADOPTION.md", "Synthetic examples and checks"),)
+       for repo, revision in ADOPTIONS.items()},
+    "algorithm-index": (
+        ("d43a5aa8868a519a04fd5e1fa9917cefe59361e7", "research/sorting.md", "Sorting research"),
+        ("cf76f033be41490b5d5f2bf330affa6b43ccc022", "OFFLINE.md", "Offline research kit"),
+        ("71d661245c623a192db224d6f2ea4e19ed586d96", "TRACE_LAB.md", "Trace experiments"),
+    ),
+    "protocol-index": (
+        ("633d63077f248300f9b7ad0d10e46ce8cbc8c4da", "README.md", "Invoice exchange candidate"),
+        ("0edece2281f1da18f424f93fb460f6070a34f684", "docs/offline.md", "Offline replay guide"),
+    ),
+    "computing-concept-index": (
+        ("fc90bbf2762b5feaf759593e6b530878a7dfe2e8", "tools/read.py", "Name and sense lookup"),
+    ),
+    "format-index": (
+        ("6cfce75d0b046721db0375e5a1a38886be4b8e02", "docs/mappings.md", "Adapter 1.1.1 and replay"),
+    ),
+    "platform-index": (
+        ("ee186ef47f5a3ed83da7f6d655b146177be7444b", "docs/acceptance.md", "Consumer checks"),
+    ),
+    ".github": (
+        ("8e8063a44679bcb99b13ed9baf6e64e19577f041", "docs/inspect-index-adoption.md", "Adoption checks"),
+        ("b5ce997999ea8942857f6c43311c594657a08318", "docs/check-bindings.md", "Dependency checks"),
+    ),
+    "commons-engine": (
+        ("e93c1e30ceeb6f033ffcb64b1868219f3b52d3a4", "README.md", "Development reader 1.2.1-dev.1"),
+    ),
+    "license-tools": (
+        ("d2a537e8c39a3055716ddc756a975709299099d9", "tests/test_knowledge.py", "Input validation tests"),
+    ),
+    "software-atlas": (
+        ("80c9c577e999411700209c6bd0df2f4d3053d3a4", "GUIDE.md", "Offline scenario guide"),
+    ),
 }
 
 
@@ -125,13 +171,16 @@ def entry(p, projects):
     channel = "tags" if p.repo == ".github" else "releases"
     label = "Version tags" if channel == "tags" else "Release history"
     title = escape(p.name)
+    later = []
+    for revision, path, text in LATER_WORK.get(p.repo, ()):
+        caption = escape(text)
+        later.append(f'<a href="{repo}/blob/{revision}/{path}" '
+                     f'aria-label="{caption} for {title}">{caption}</a>')
     extra = ""
-    if p.repo in LATER_WORK:
-        revision, path, text = LATER_WORK[p.repo]
-        extra = (f'\n                <p>Later work · '
-                 f'<a href="{repo}/blob/{revision}/{path}">{escape(text)}</a></p>')
-    elif p.repo == "commons-engine":
-        extra = '\n                <p><a href="/try/">Run the local example</a></p>'
+    if later:
+        extra = '\n                <p>Later work · ' + ' · '.join(later) + '</p>'
+    if p.repo == "commons-engine":
+        extra += '\n                <p><a href="/try/">Run the local example</a></p>'
     return f'''        <li id="{p.anchor}" tabindex="-1">
           <details>
             <summary>
