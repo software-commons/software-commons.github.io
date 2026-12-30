@@ -56,6 +56,7 @@ LATER_WORK = {
     ),
     "format-index": (
         ("6cfce75d0b046721db0375e5a1a38886be4b8e02", "docs/mappings.md", "Adapter 1.1.1 and replay"),
+        ("9aedea57f5db204525d48827043c316f2c6c55d3", "README.md", "Adapter 1.1.2 candidate"),
     ),
     "platform-index": (
         ("ee186ef47f5a3ed83da7f6d655b146177be7444b", "docs/acceptance.md", "Consumer checks"),
@@ -66,6 +67,7 @@ LATER_WORK = {
     ),
     "commons-engine": (
         ("e93c1e30ceeb6f033ffcb64b1868219f3b52d3a4", "README.md", "Development reader 1.2.1-dev.1"),
+        ("470fb88751e9dc857f0b447f59bbc6a450b6377a", "releases/1.2.1/README.md", "1.2.1 compatibility notes"),
     ),
     "license-tools": (
         ("d2a537e8c39a3055716ddc756a975709299099d9", "tests/test_knowledge.py", "Input validation tests"),
@@ -180,7 +182,11 @@ def entry(p, projects):
     if later:
         extra = '\n                <p>Later work · ' + ' · '.join(later) + '</p>'
     if p.repo == "commons-engine":
-        extra += '\n                <p><a href="/try/">Run the local example</a></p>'
+        extra += ('\n                <p><a href="/try/">Run the 1.2.0 example</a> · '
+                  '<a href="/try/#install">Verify and install 1.2.1</a></p>')
+    if p.repo == "format-index":
+        extra += ('\n                <p>Adapter 1.1.2 preserves spaces and tabs in enum values. '
+                  'It still needs separate review. The offline client requires Commons Engine 1.1.1.</p>')
     return f'''        <li id="{p.anchor}" tabindex="-1">
           <details>
             <summary>

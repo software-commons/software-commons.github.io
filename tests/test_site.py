@@ -185,6 +185,47 @@ class SiteTests(unittest.TestCase):
                                 ("West, 301", "false", "unqualified"),
                                 ("East, 300", "null", "unresolved")])
 
+    def test_wheel_instructions_and_navigation(self):
+        page = self.pages["/try/"]
+        self.assertIn("/try/#install", self.pages["/"].links)
+        self.assertIn("/try/#install", self.pages["/directory/"].projects["commons-engine"])
+        self.assertIn("#install", page.links)
+        self.assertIn("#get-source", page.links)
+        self.assertIn("An earlier approval cannot cover 1.2.1", page.source)
+        base = f"{directory.ORG}/commons-engine"
+        self.assertIn(f"{base}/releases/tag/v1.2.1", page.links)
+        pin = "470fb88751e9dc857f0b447f59bbc6a450b6377a"
+        self.assertIn(f"<code>{pin}</code>", page.source)
+        self.assertIn(f"{base}/blob/{pin}/releases/1.2.1/README.md",
+                      self.pages["/directory/"].projects["commons-engine"])
+        for path in ("releases/1.2.1/SHA256SUMS", "releases/1.2.1/README.md",
+                     "README.md#run-the-installed-examples-offline"):
+            self.assertIn(f"{base}/blob/{pin}/{path}", page.links)
+        wheel = "software_commons_engine-1.2.1-py3-none-any.whl"
+        digest = "23348dcad9fa1f8ce1faef6c4f9ee45b66bfba6e9c6c187ba6f30594338b65b1"
+        code = dict(re.findall(r'<pre><code id="(\w+)">(.*?)</code></pre>', page.source, re.S))
+        self.assertEqual(shlex.split(code["verify"]), [
+            "python", "-I", "-c",
+            f"import sys; from hashlib import sha256; from pathlib import Path; w = Path('{wheel}'); "
+            f"print('Verified') if sha256(w.read_bytes()).hexdigest() == '{digest}' "
+            "else sys.exit('Digest mismatch')",
+        ])
+        self.assertEqual(code["installwheel"].splitlines(), [
+            f"python -I -m pip install --no-index --no-deps ./{wheel}",
+            "python -I -m commons_engine --version",
+        ])
+
+    def test_engine_and_adapter_pins(self):
+        page = self.pages["/directory/"]
+        self.assertIn(f"{directory.ORG}/commons-engine/blob/f78724c304f74891230c23a2dd97065633d2f528/README.md",
+                      page.projects["commons-engine"])
+        self.assertIn(f"{directory.ORG}/software-atlas/blob/80c9c577e999411700209c6bd0df2f4d3053d3a4/GUIDE.md",
+                      page.projects["software-atlas"])
+        self.assertIn(f"{directory.ORG}/format-index/blob/9aedea57f5db204525d48827043c316f2c6c55d3/README.md",
+                      page.projects["format-index"])
+        self.assertIn("Adapter 1.1.2 candidate", page.source)
+        self.assertIn("offline client requires Commons Engine 1.1.1", page.source)
+
     def test_dependency_navigation(self):
         page = self.pages["/directory/"]
         peers = {key: [a[1:] for a in urls if a.startswith("#")] for key, urls in page.projects.items()}

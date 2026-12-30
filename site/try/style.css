@@ -1,6 +1,7 @@
 .lesson-title, .lesson { max-width: 59rem; }
 .lesson-title { padding-block: clamp(2.5rem, 5.5vw, 5rem); }
 .lesson-title .kicker { color: var(--gold); }
+.lesson-title a { color: var(--gold); }
 .lesson-title h1 { font-size: clamp(2.5rem, 5.3vw, 4.4rem); }
 .lesson-title p:last-child {
   max-width: 56ch;
@@ -9,6 +10,7 @@
   font-size: clamp(1rem, 1.6vw, 1.18rem);
 }
 .lesson { color: var(--muted); overflow-wrap: anywhere; }
+.lesson [tabindex="-1"]:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
 .lesson section {
   display: grid;
   grid-template-columns: minmax(6rem, 1fr) minmax(0, 5fr);
