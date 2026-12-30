@@ -1,0 +1,97 @@
+.links [aria-current] { color: var(--gold); text-decoration: underline; text-underline-offset: .35em; }
+.masthead, .directory, .project-info { display: grid; align-items: start; }
+.masthead {
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding-block: clamp(2.5rem, 4.7vw, 4.3rem);
+}
+.masthead h1 { font-size: clamp(2.55rem, 5.2vw, 4.4rem); }
+.masthead > p { font-size: clamp(1rem, 1.25vw, 1.1rem); color: #d1e1f4; max-width: 33rem; }
+.masthead .kicker { color: var(--gold); }
+.masthead a { color: var(--gold); }
+.directory {
+  grid-template-columns: minmax(14rem, 1fr) minmax(0, 3.1fr);
+  gap: clamp(2.4rem, 5vw, 5rem);
+  padding-block: clamp(2rem, 4.5vw, 4.2rem);
+  overflow-wrap: anywhere;
+}
+.directory > div:first-child { align-self: stretch; }
+.directory a { color: var(--blue); }
+.directory a:hover { color: var(--ink); text-decoration-thickness: 2px; }
+#topics { display: block; min-height: 0; border: 0; padding: 0; scroll-margin-top: 1rem; }
+#topics a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .6rem;
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+  font-weight: 550;
+  font-size: .94rem;
+  padding-block: .62rem;
+}
+#topics span { font-weight: 450; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (min-height: 44rem) and (min-width: 62rem) {
+  #topics { position: sticky; top: 2rem; }
+}
+.source-note {
+  color: var(--muted);
+  max-width: 72ch;
+  border-left: 3px solid var(--gold);
+  padding-left: 1.25rem;
+}
+.source-note p + p { margin-top: .6rem; }
+.directory section { margin-top: clamp(2rem, 3.2vw, 3.2rem); }
+.directory h2 { font-size: clamp(2rem, 3.1vw, 2.85rem); margin-bottom: 1.15rem; }
+.directory ul { display: block; border-top: 1px solid #a0b0c0; }
+.directory li { scroll-margin-top: 1rem; }
+.directory li:target, .directory summary:hover { background: #eef4fa; }
+.directory details { border-top: 0; color: var(--ink); }
+.directory summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1.5fr) minmax(0, .82fr) 1.4rem;
+  gap: 1.3rem;
+  padding: 1.32rem .45rem;
+  line-height: 1.45;
+  font-size: .95rem;
+}
+.directory summary:hover { text-decoration: none; }
+.directory summary:hover .repo { text-decoration: underline; text-underline-offset: .2em; }
+.directory summary::after { color: var(--blue); font-size: 1.9rem; text-align: center; }
+.directory .repo { font-size: 1.06rem; font-weight: 650; }
+.directory .purpose { color: var(--muted); font-weight: 400; }
+.directory .stage { color: var(--blue); font-weight: 550; font-size: .87rem; }
+.stage small { display: block; color: var(--muted); font-size: .77rem; font-weight: 400; }
+.project-info {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 2rem;
+  padding: .5rem .45rem 1.4rem;
+  font-size: .95rem;
+  color: var(--muted);
+}
+.project-info p + p { margin-top: .65rem; }
+.project-info a { display: inline-block; min-height: 1.65rem; }
+.project-info .peers { display: flex; flex-wrap: wrap; gap: .3rem .9rem; }
+.project-info .peers span { color: var(--ink); font-weight: 600; }
+.project-info .destinations { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; font-weight: 650; }
+.back { display: inline-block; font-size: .9rem; margin-top: .75rem; padding-block: .45rem; }
+@media (max-width: 62rem) {
+  .directory { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+  #topics div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.65rem; }
+}
+@media (max-width: 46rem) {
+  .masthead, .project-info { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .directory summary { grid-template-columns: minmax(0, 1fr) 1.5rem; gap: .4rem .9rem; padding: 1.15rem .25rem; }
+  .directory summary::after { grid-column: 2; grid-row: 1; }
+  .directory summary span { grid-column: 1; }
+  .stage small { display: inline; }
+  #topics div { column-gap: 1.2rem; }
+}
+@media (max-width: 30rem) {
+  #topics a { font-size: .88rem; padding-block: .5rem; }
+  #topics span { display: none; }
+}
+@media (forced-colors: active) {
+  .directory li:target { outline: 2px solid Highlight; }
+}

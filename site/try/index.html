@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Try Commons Engine · Software Commons</title>
+  <meta name="description" content="Run a local Python example with Commons Engine 1.2.0. Test a boundary, change one input and see how a missing observation affects the result.">
+  <meta name="theme-color" content="#00164d">
+  <link rel="canonical" href="https://software-commons.github.io/try/">
+  <link rel="icon" href="/emblem.png" type="image/png">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/try/style.css">
+</head>
+<body id="top">
+  <a tabindex="0" class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a tabindex="0" class="brand" href="/">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 40 40"><path fill="#ffd371" d="M20 0C22 16 24 18 40 20 24 22 22 24 20 40 18 24 16 22 0 20 16 18 18 16 20 0Z"/></svg>
+        Software Commons
+      </a>
+      <div class="links">
+        <a tabindex="0" href="/#indexes">Indexes</a>
+        <a tabindex="0" href="/#projects">Projects</a>
+        <a tabindex="0" href="/directory/">Directory</a>
+        <a tabindex="0" class="link" href="https://github.com/software-commons">GitHub <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+      </div>
+    </nav>
+    <div class="wrap lesson-title">
+      <p class="kicker">Commons Engine 1.2.0</p>
+      <h1>Does the station meet the rule?</h1>
+      <p>Test a rule on two fictional observatories. A station must be ready and its altitude must meet or exceed the minimum you choose.</p>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="wrap lesson">
+    <section aria-labelledby="get-source">
+      <p class="kicker">Step 1</p>
+      <div>
+        <h2 id="get-source">Get the example</h2>
+        <p>Use Git and Python 3.11 or later. Start in a folder where <code>commons-engine-example</code> does not exist. Run each line in order and stop if a command fails. Only the clone needs internet access.</p>
+        <pre><code id="checkout">git clone --no-checkout https://github.com/software-commons/commons-engine.git commons-engine-example
+cd commons-engine-example
+git checkout --detach b355a05503c26869b1909bf85651a12dc406533e
+git rev-parse HEAD</code></pre>
+        <p>The last line must print the full <a href="https://github.com/software-commons/commons-engine/blob/b355a05503c26869b1909bf85651a12dc406533e/README.md">source revision</a> from the checkout command. The example runs directly from these files without a package install.</p>
+      </div>
+    </section>
+    <section aria-labelledby="test-boundary">
+      <p class="kicker">Step 2</p>
+      <div>
+        <h2 id="test-boundary">Test the boundary</h2>
+        <p>West station has ID <code>w</code>. It is ready and its altitude is 300. Set the minimum to 300. Stay in the checkout and use the command for your shell. If your Python command is <code>python3</code>, use it in place of <code>python</code>.</p>
+        <h3>macOS or Linux shell</h3>
+        <pre><code id="posix">python -m commons_engine examples/observatories.json eligible --input '{"id":"w","minimum":300}'</code></pre>
+        <h3>PowerShell</h3>
+        <pre><code id="powershell">'{"id":"w","minimum":300}' | python -m commons_engine examples/observatories.json eligible --input -</code></pre>
+        <p>Find <code>value</code> and <code>status</code> in the JSON output. West meets the threshold exactly, so the value is <code>true</code>.</p>
+        <p class="note">The status is <strong>unqualified</strong>. This synthetic example has no approval for real decisions. The value tells you how the rule evaluated the example records.</p>
+      </div>
+    </section>
+    <section aria-labelledby="change-input">
+      <p class="kicker">Step 3</p>
+      <div>
+        <h2 id="change-input">Change one input</h2>
+        <p>Run the same command with <code>301</code> in place of <code>300</code>. Then return to the original command and change <code>"w"</code> to <code>"e"</code> for East station.</p>
+        <table>
+          <caption>Expected results</caption>
+          <thead>
+            <tr><th scope="col">Station and minimum</th><th scope="col">Value</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">West, 300</th><td><code>true</code></td><td><code>unqualified</code></td></tr>
+            <tr><th scope="row">West, 301</th><td><code>false</code></td><td><code>unqualified</code></td></tr>
+            <tr><th scope="row">East, 300</th><td><code>null</code></td><td><code>unresolved</code></td></tr>
+          </tbody>
+        </table>
+        <p>West falls short at 301. East is ready, but its altitude is missing. The engine leaves that answer open. Inspect the <a href="https://github.com/software-commons/commons-engine/blob/b355a05503c26869b1909bf85651a12dc406533e/examples/observatories.json">station records and rule</a> to trace both outcomes.</p>
+        <p>For another project, use the reader version and instructions in its own guide. The <a href="/directory/">project directory</a> links to each one.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <span>Software Commons</span>
+      <a href="/">Home</a>
+      <a href="https://github.com/software-commons/commons-engine">Commons Engine on GitHub</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
