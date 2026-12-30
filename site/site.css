@@ -74,6 +74,8 @@ h1, h2, h3 { font-family: var(--book); font-weight: 400; }
 h1 { font-size: clamp(2.65rem, 5.78vw, 4.86rem); line-height: 1.035; letter-spacing: -.052em; }
 em { color: var(--gold); display: block; }
 .hero p { color: #d1e1f4; max-width: 32rem; margin-block: 1.65rem 2rem; font-size: clamp(1rem, 1.4vw, 1.16rem); line-height: 1.7; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .9rem 1.5rem; }
+.actions > a + a { padding-block: .45rem; font-weight: 600; }
 .cta { color: var(--ink); background: var(--gold); border-radius: .32rem; gap: 1.25rem; }
 .cta:hover { background: #ffe8ad; }
 .cta:focus-visible { outline-color: white; }

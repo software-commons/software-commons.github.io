@@ -20,6 +20,14 @@ PROJECTS = {
     "commons-engine": "Commons Engine",
     "license-tools": "License Tools",
 }
+# Separately checked material after the catalogue snapshot. Never change a
+# historical stage to accommodate later work in a project's source tree.
+LATER_WORK = {
+    "algorithm-index": ("d43a5aa8868a519a04fd5e1fa9917cefe59361e7", "research/sorting.md",
+                        "Sorting research"),
+    "protocol-index": ("633d63077f248300f9b7ad0d10e46ce8cbc8c4da", "README.md",
+                       "Invoice exchange candidate"),
+}
 
 
 @dataclass
@@ -115,20 +123,27 @@ def requirements(project, projects):
 def entry(p, projects):
     repo = f"{ORG}/{p.repo}"
     channel = "tags" if p.repo == ".github" else "releases"
-    label = "Version tags" if channel == "tags" else "Releases"
+    label = "Version tags" if channel == "tags" else "Release history"
     title = escape(p.name)
+    extra = ""
+    if p.repo in LATER_WORK:
+        revision, path, text = LATER_WORK[p.repo]
+        extra = (f'\n                <p>Later work · '
+                 f'<a href="{repo}/blob/{revision}/{path}">{escape(text)}</a></p>')
+    elif p.repo == "commons-engine":
+        extra = '\n                <p><a href="/try/">Run the local example</a></p>'
     return f'''        <li id="{p.anchor}" tabindex="-1">
           <details>
             <summary>
               <span class="repo">{title}</span>
               <span class="purpose">{escape(p.purpose)}</span>
-              <span class="stage">{escape(p.stage)}</span>
+              <span class="stage"><small>At review</small> {escape(p.stage)}</span>
             </summary>
             <div class="project-info">
               <div>
                 <p><a href="{repo}">{p.repo}</a></p>
                 <p>Outside scope · {escape(p.exclusion)}</p>
-                <p><a href="{repo}/blob/{p.reviewed}/README.md" aria-label="Reviewed snapshot of {title}">Reviewed snapshot</a></p>
+                <p><a href="{repo}/blob/{p.reviewed}/README.md" aria-label="Reviewed snapshot of {title}">Reviewed snapshot</a></p>{extra}
               </div>
               <div>
                 {requirements(p, projects).replace(chr(10), chr(10) + '                ')}

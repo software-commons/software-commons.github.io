@@ -1,8 +1,10 @@
 """Offline checks of the shipped pages. No sibling repositories are needed."""
 
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import re
+import shlex
 import unittest
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
@@ -12,6 +14,7 @@ from tools import directory
 
 SITE = Path(__file__).resolve().parents[1] / "site"
 HOST = "https://software-commons.github.io"
+ENGINE = "b355a05503c26869b1909bf85651a12dc406533e"
 
 
 class Page(HTMLParser):
@@ -23,7 +26,8 @@ class Page(HTMLParser):
         self.ids = []
         self.projects = {}
         self.project = None
-        self.feed(path.read_text(encoding="utf-8"))
+        self.source = path.read_text(encoding="utf-8")
+        self.feed(self.source)
         self.close()
 
     def handle_starttag(self, tag, attrs):
@@ -53,7 +57,8 @@ class Page(HTMLParser):
 class SiteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.pages = {"/": Page(SITE / "index.html"), "/directory/": Page(directory.OUTPUT)}
+        cls.pages = {"/": Page(SITE / "index.html"), "/directory/": Page(directory.OUTPUT),
+                     "/try/": Page(SITE / "try/index.html")}
 
     def test_navigation_and_accessibility(self):
         for path, page in self.pages.items():
@@ -95,6 +100,9 @@ class SiteTests(unittest.TestCase):
 
     def test_project_destinations(self):
         page = self.pages["/directory/"]
+        snapshots = {a["href"] for a in page.elements("a")
+                     if a.get("aria-label", "").startswith("Reviewed snapshot of ")}
+        self.assertEqual(len(snapshots), 34)
         self.assertEqual(len(page.elements("details")), 34)
         self.assertEqual(len(page.elements("summary")), 34)
         self.assertEqual(len(page.projects), 34)
@@ -107,7 +115,49 @@ class SiteTests(unittest.TestCase):
                 self.assertIn(base + "/blob/main/README.md", links)
                 self.assertIn(base + ("/tags" if key == "standards" else "/releases"), links)
                 reviewed = re.escape(base) + r"/blob/[0-9a-f]{40}/README\.md"
-                self.assertEqual(sum(bool(re.fullmatch(reviewed, link)) for link in links), 1)
+                self.assertEqual(sum(bool(re.fullmatch(reviewed, link)) for link in links
+                                     if link in snapshots), 1)
+
+    def test_directory_separates_snapshots_and_later_work(self):
+        page = self.pages["/directory/"]
+        self.assertEqual(page.source.count("<small>At review</small>"), 34)
+        self.assertEqual(page.source.count(">Release history</a>"), 33)
+        self.assertIn("Release history can be empty", page.source)
+        self.assertIn(f"{directory.DOCS}/DOMAIN_CATALOG.md", page.links)
+        for repo, (revision, path, label) in directory.LATER_WORK.items():
+            self.assertRegex(revision, "^[0-9a-f]{40}$")
+            target = f"{directory.ORG}/{repo}/blob/{revision}/{path}"
+            self.assertIn(target, page.projects[repo])
+            self.assertIn(f'Later work · <a href="{target}">{label}</a>', page.source)
+
+    def test_first_run_checkout_and_shells(self):
+        page = self.pages["/try/"]
+        self.assertIn("/try/", self.pages["/"].links)
+        self.assertIn("/try/", self.pages["/directory/"].projects["commons-engine"])
+        base = f"{directory.ORG}/commons-engine"
+        for path in ("README.md", "examples/observatories.json"):
+            self.assertIn(f"{base}/blob/{ENGINE}/{path}", page.links)
+        code = dict(re.findall(r'<pre><code id="(\w+)">(.*?)</code></pre>', page.source, re.S))
+        self.assertEqual(code["checkout"].splitlines(), [
+            f"git clone --no-checkout {base}.git commons-engine-example",
+            "cd commons-engine-example", f"git checkout --detach {ENGINE}", "git rev-parse HEAD",
+        ])
+        cli = ["python", "-m", "commons_engine", "examples/observatories.json", "eligible", "--input"]
+        posix = shlex.split(code["posix"])
+        self.assertEqual(posix[:-1], cli)
+        self.assertEqual(json.loads(posix[-1]), {"id": "w", "minimum": 300})
+        self.assertEqual(code["powershell"], f"'{posix[-1]}' | {' '.join(cli)} -")
+
+    def test_example_preserves_status_as_well_as_value(self):
+        page = self.pages["/try/"]
+        self.assertIn("Python 3.11 or later", page.source)
+        self.assertIn("Commons Engine 1.2.0", page.source)
+        self.assertIn("no approval for real decisions", page.source)
+        rows = re.findall(r'<th scope="row">([^<]+)</th><td><code>(\w+)</code></td>'
+                          r'<td><code>(\w+)</code></td>', page.source)
+        self.assertEqual(rows, [("West, 300", "true", "unqualified"),
+                                ("West, 301", "false", "unqualified"),
+                                ("East, 300", "null", "unresolved")])
 
     def test_dependency_navigation(self):
         page = self.pages["/directory/"]

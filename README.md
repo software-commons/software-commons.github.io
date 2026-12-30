@@ -20,15 +20,32 @@ is stored unchanged as `site/emblem.png`. The decorative illustration is
 `site/chart.svg`. Keep essential information in the HTML.
 
 Check the [Software Commons knowledge architecture](https://github.com/software-commons/.github/blob/main/docs/KNOWLEDGE_ARCHITECTURE.md) and current project documentation before changing featured examples.
-Keep the catalogue in the organization repository. Verify the directory link with Enter.
+Keep the catalogue in the organization repository. Verify the directory and example links with Enter.
+
+## Maintain the first example
+
+The [first-run guide](site/try/index.html) uses a synthetic station and the
+Commons Engine 1.2.0 source at
+[`b355a05503c26869b1909bf85651a12dc406533e`](https://github.com/software-commons/commons-engine/blob/b355a05503c26869b1909bf85651a12dc406533e/README.md).
+The page explains how to get that revision. For offline checks use a clean
+local checkout at the same revision. Verify `git rev-parse HEAD` in the engine
+checkout before testing the commands.
+
+Run the shell examples there with Python 3.11 or later. Compare the value
+and status against all three rows, including the missing altitude. Keep the
+source links, checkout command, version and expected results in sync with
+`tests/test_site.py`. The offline site tests check the instructions and
+table without running external code. Replay the engine separately on any
+change to this example. Other projects may require different reader pins.
 
 ## Refresh the directory
 
 The [project directory](site/directory/index.html) is a static view of the
 organization's domain catalogue and dependency register. Expand a project
 to read its scope, follow its inputs and open its current guide or release
-page. A review snapshot describes the project at that revision. An empty
-release page supplies no approved download.
+history. The stage and reviewed snapshot describe the catalogue revision.
+Release history can be empty. An available file alone cannot establish
+publication approval or permission to redistribute it.
 
 Use Python 3.11 or later and Git for maintenance. With a sibling
 `software-commons/.github` checkout named `.github`, run the following
@@ -44,18 +61,22 @@ command. The renderer reads Git objects from the exact revision in
 `tools/directory.py`. To adopt a newer review, check both registers at
 the new protected revision. Reconcile project names, counts, reviewed
 versions, cross-project inputs, the review date in `tools/directory.html`
-and the home page count. Update the revision and regenerate with
+and the home page count. Check each extra link in `LATER_WORK` against
+its exact project commit and file. Keep subsequent work separate from
+the reviewed stage and remove links superseded by the new catalogue.
+Update the revision and regenerate with
 `python -B tools/directory.py --write`. Inspect the diff and repeat both
 checks. Publish the checked-in HTML through the existing Pages workflow.
 No build tools or sibling repositories are required to serve it.
 
 ## Checks and publication
 
-1. Tab through the skip link, navigation and content. Test the section
-   links after a reload and follow the catalogue link with Enter.
-2. Check a narrow phone and a desktop viewport for overflow and visible
-   focus. Verify the emblem, illustration, repository links, canonical URL,
-   `robots.txt` and `sitemap.xml`.
+1. Tab through the skip link, navigation and content on `/`, `/directory/`
+   and `/try/`. Follow the catalogue and example links with Enter. Test
+   the section links after a reload.
+2. Check a narrow phone and a desktop viewport for overflow, visible
+   focus, command wrapping and table readability. Verify the emblem,
+   illustration, repository links, canonical URLs, `robots.txt` and `sitemap.xml`.
 3. Merge the reviewed pull request into `main`. Keep **Settings → Pages → Source**
    set to **GitHub Actions** and HTTPS enforced. The
    [workflow](.github/workflows/pages.yml) checks and uploads only `site/`,
