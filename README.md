@@ -19,14 +19,13 @@ The [official GitHub avatar](https://avatars.githubusercontent.com/u/360064552?v
 is stored unchanged as `site/emblem.png`. The decorative illustration is
 `site/chart.svg`. Keep essential information in the HTML.
 
-Check the [index policy](https://github.com/software-commons/.github/blob/main/docs/INDEX_POLICY.md)
-and public project READMEs before changing coverage or status. Keep planned
-Atlas capabilities distinct from available engine operations.
+Check the [Software Commons knowledge architecture](https://github.com/software-commons/.github/blob/main/docs/KNOWLEDGE_ARCHITECTURE.md) and current project documentation before changing featured examples.
+Keep the catalogue in the organization repository. Verify the catalogue link with Enter.
 
 ## Checks and publication
 
 1. Tab through the skip link, navigation and content. Test the section
-   links after a reload and toggle the index list with Enter.
+   links after a reload and follow the catalogue link with Enter.
 2. Check a narrow phone and a desktop viewport for overflow and visible
    focus. Verify the emblem, illustration, repository links, canonical URL,
    `robots.txt` and `sitemap.xml`.
