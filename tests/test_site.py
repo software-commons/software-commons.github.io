@@ -122,13 +122,37 @@ class SiteTests(unittest.TestCase):
         page = self.pages["/directory/"]
         self.assertEqual(page.source.count("<small>At review</small>"), 34)
         self.assertEqual(page.source.count(">Release history</a>"), 33)
+        self.assertEqual(page.source.count(">Version tags</a>"), 1)
         self.assertIn("Release history can be empty", page.source)
         self.assertIn(f"{directory.DOCS}/DOMAIN_CATALOG.md", page.links)
-        for repo, (revision, path, label) in directory.LATER_WORK.items():
-            self.assertRegex(revision, "^[0-9a-f]{40}$")
-            target = f"{directory.ORG}/{repo}/blob/{revision}/{path}"
-            self.assertIn(target, page.projects[repo])
-            self.assertIn(f'Later work · <a href="{target}">{label}</a>', page.source)
+        later = re.findall(r"<p>Later work · (.*?)</p>", page.source)
+        self.assertEqual(len(later), len(directory.LATER_WORK))
+        targets = []
+        for repo, entries in directory.LATER_WORK.items():
+            key = "standards" if repo == ".github" else repo
+            for revision, path, label in entries:
+                self.assertRegex(revision, "^[0-9a-f]{40}$")
+                target = f"{directory.ORG}/{repo}/blob/{revision}/{path}"
+                self.assertIn(target, page.projects[key])
+                self.assertIn(f'aria-label="{label} for ', page.source)
+                targets.append(target)
+        self.assertCountEqual(re.findall(r'<a href="([^"]+)"', "".join(later)), targets)
+
+    def test_development_guides_preserve_historical_stages(self):
+        home = self.pages["/"]
+        page = self.pages["/directory/"]
+        self.assertIn("<small>At review</small> Proposal only", page.source)
+        self.assertIn("Atlas development client", home.source)
+        self.assertNotIn("still in planning", home.source)
+        atlas = [url for url in home.links if "/software-atlas/blob/" in url]
+        self.assertEqual(len(atlas), 1)
+        self.assertTrue(atlas[0].endswith("/GUIDE.md"))
+        self.assertIn(atlas[0], page.projects["software-atlas"])
+        self.assertTrue(any(url.endswith("/TRACE_LAB.md") for url in page.projects["algorithm-index"]))
+        adoptions = [key for key, links in page.projects.items()
+                     if any(url.endswith("/ADOPTION.md") for url in links)]
+        self.assertEqual(len(adoptions), 15)
+        self.assertCountEqual(adoptions, directory.ADOPTIONS)
 
     def test_first_run_checkout_and_shells(self):
         page = self.pages["/try/"]
