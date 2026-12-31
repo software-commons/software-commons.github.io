@@ -153,7 +153,7 @@ LATER_WORK = {
     "commons-engine": (
         ("1ce5057161a202c3eb79f4a95f3dba92b890a3c4", "docs/selector-order.md", "When a selector stays unresolved"),
         ("e93c1e30ceeb6f033ffcb64b1868219f3b52d3a4", "README.md", "Development reader 1.2.1-dev.1"),
-        ("470fb88751e9dc857f0b447f59bbc6a450b6377a", "releases/1.2.1/README.md", "1.2.1 compatibility notes"),
+        ("a46d472716d81fcac2eb318aaf10384d8b60cb9f", "releases/1.2.2/README.md", "1.2.2 compatibility notes"),
     ),
     "license-tools": (
         ("d2a537e8c39a3055716ddc756a975709299099d9", "tests/test_knowledge.py", "Input validation tests"),
@@ -274,7 +274,7 @@ def entry(p, projects):
         extra += (f'\n                <p><a href="{repo}/releases/tag/governance-2026.12.31">Governance and workflows · 31 December 2026</a></p>')
     if p.repo == "commons-engine":
         extra += ('\n                <p><a href="/try/">Run the 1.2.0 example</a> · '
-                  '<a href="/try/#install">Verify and install 1.2.1</a></p>')
+                  '<a href="/try/#install">Verify and install 1.2.2</a></p>')
     if p.repo == "format-index":
         extra += ('\n                <p>Adapter 1.1.3 records the CSV field size limit for replay. '
                   'It remains a candidate. The offline client requires Commons Engine 1.1.1.</p>')
