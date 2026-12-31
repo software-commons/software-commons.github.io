@@ -37,6 +37,9 @@ table { margin-block: 1.5rem; width: 100%; border-collapse: collapse; }
 caption { text-align: left; font: 1.42rem var(--book); padding-bottom: .5rem; }
 td, th { text-align: left; border-bottom: 1px solid var(--rule); padding: .6rem .5rem; }
 th { font-weight: 600; }
+@media (min-width: 17.5em) {
+  .lesson td code { overflow-wrap: normal; }
+}
 @media (max-width: 46rem) {
   .lesson section { display: block; }
   .lesson .kicker { padding: 0; }
