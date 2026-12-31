@@ -244,6 +244,15 @@ class SiteTests(unittest.TestCase):
             with self.subTest(project=name):
                 self.assertTrue(any(path == "README.md" for _, path, _ in directory.LATER_WORK[name]))
 
+    def test_condition_links_use_the_reviewed_guide_revision(self):
+        page = self.pages["/directory/"]
+        docs = f"{directory.ORG}/.github/blob/{directory.REGISTER_REVISION}/docs"
+        self.assertIn(f"{docs}/check-bindings.md", page.projects["standards"])
+        conditions = [a["href"] for a in page.elements("a")
+                      if a["href"].endswith("/DEPENDENCY_ARCHITECTURE.md#register")]
+        self.assertEqual(conditions, [f"{docs}/DEPENDENCY_ARCHITECTURE.md#register"] * 21)
+        self.assertIn(f"{directory.DOCS}/DOMAIN_CATALOG.md", page.links)
+
     def test_dependency_navigation(self):
         page = self.pages["/directory/"]
         peers = {key: [a[1:] for a in urls if a.startswith("#")] for key, urls in page.projects.items()}

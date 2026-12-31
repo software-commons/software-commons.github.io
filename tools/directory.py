@@ -11,8 +11,10 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "site/directory/index.html"
 REVISION = "6f4a00c43d0fa31469294469ce9df0bf785f534f"
+REGISTER_REVISION = "5b3df0fffab317e1caae7eb3bbb731d7b2110079"
 ORG = "https://github.com/software-commons"
 DOCS = f"{ORG}/.github/blob/{REVISION}/docs"
+REGISTER = f"{ORG}/.github/blob/{REGISTER_REVISION}/docs/DEPENDENCY_ARCHITECTURE.md"
 PROJECTS = {
     ".github": "Organization standards",
     "software-commons.github.io": "Software Commons website",
@@ -46,12 +48,41 @@ LATER_WORK = {
         (ADOPTIONS["data-model-index"], "ADOPTION.md", "Synthetic examples and checks"),
         ("70031e5ca1723fe0bd21fb5a08de380c1b6f13dc", "README.md", "Check keys and missing values"),
     ),
+    "failure-index": (
+        (ADOPTIONS["failure-index"], "ADOPTION.md", "Synthetic examples and checks"),
+        ("f0fce2310bb6da5787077ff1cc15199c3ce8d06b", "examples/README.md", "Test a replay interval"),
+    ),
+    "runtime-index": (
+        (ADOPTIONS["runtime-index"], "ADOPTION.md", "Synthetic examples and checks"),
+        ("84ff3d89cc2dc4d8d3615253ae527e407b0c2de0", "research/m1/README.md", "Check two editions of the Python manual"),
+    ),
+    "software-design-index": (
+        (ADOPTIONS["software-design-index"], "ADOPTION.md", "Synthetic examples and checks"),
+        ("5811ffd790fe7885b378cfb176a164f4450b372e", "README.md", "Compare retry and write roles"),
+    ),
+    "software-index": (
+        (ADOPTIONS["software-index"], "ADOPTION.md", "Synthetic examples and checks"),
+        ("a1d1201a3c91840f92273b2779250090ca6e2e96", "research/offer-window/RESEARCH_TASK.md", "Explore an invented deployment window"),
+    ),
+    "software-interface-index": (
+        (ADOPTIONS["software-interface-index"], "ADOPTION.md", "Synthetic examples and checks"),
+        ("6441c7f6408d78853295bf42509f38753e4a691d", "research/mentions.md", "Distinguish change log references"),
+    ),
+    "workflow-index": (
+        (ADOPTIONS["workflow-index"], "ADOPTION.md", "Synthetic examples and checks"),
+        ("8d5ed36936bfdabe7ab5ef4dbd1e569a352ac71a", "examples/README.md", "Test handoff and completion"),
+    ),
+    "workload-index": (
+        (ADOPTIONS["workload-index"], "ADOPTION.md", "Synthetic examples and checks"),
+        ("0ee6ca7788982a3b21b8d597616105020aff1203", "research/design-2/README.md", "Inspect the proposed peak study"),
+    ),
     "algorithm-index": (
         ("d43a5aa8868a519a04fd5e1fa9917cefe59361e7", "research/sorting.md", "Sorting research"),
         ("cf76f033be41490b5d5f2bf330affa6b43ccc022", "OFFLINE.md", "Offline research kit"),
         ("71d661245c623a192db224d6f2ea4e19ed586d96", "TRACE_LAB.md", "Trace experiments"),
     ),
     "protocol-index": (
+        ("5f364767c6a60536b3abc3dc25353fe47fa29a14", "docs/offline.md", "Compare links with adapter candidate 1.3.1"),
         ("633d63077f248300f9b7ad0d10e46ce8cbc8c4da", "README.md", "Invoice exchange candidate"),
         ("0edece2281f1da18f424f93fb460f6070a34f684", "docs/offline.md", "Offline replay guide"),
     ),
@@ -79,9 +110,10 @@ LATER_WORK = {
     ".github": (
         ("fbb29b56fef12096d7030ff0f613f30acd3fed81", "docs/workflow-inventory/README.md", "Check 29 workflow configurations"),
         ("8e8063a44679bcb99b13ed9baf6e64e19577f041", "docs/inspect-index-adoption.md", "Adoption checks"),
-        ("b5ce997999ea8942857f6c43311c594657a08318", "docs/check-bindings.md", "Dependency checks"),
+        (REGISTER_REVISION, "docs/check-bindings.md", "Review conditional inputs"),
     ),
     "commons-engine": (
+        ("1ce5057161a202c3eb79f4a95f3dba92b890a3c4", "docs/selector-order.md", "When a selector stays unresolved"),
         ("e93c1e30ceeb6f033ffcb64b1868219f3b52d3a4", "README.md", "Development reader 1.2.1-dev.1"),
         ("470fb88751e9dc857f0b447f59bbc6a450b6377a", "releases/1.2.1/README.md", "1.2.1 compatibility notes"),
     ),
@@ -89,6 +121,7 @@ LATER_WORK = {
         ("d2a537e8c39a3055716ddc756a975709299099d9", "tests/test_knowledge.py", "Input validation tests"),
     ),
     "software-atlas": (
+        ("d1024df93c1b3b369d51b49e9477787c1dbca627", "report.md", "Compare savings across tied leaders"),
         ("50f60f9ca83eaebc9f9d3e2b3123e2cb8029059a", "README.md", "Preference and cost example"),
         ("80c9c577e999411700209c6bd0df2f4d3053d3a4", "GUIDE.md", "Offline scenario guide"),
     ),
@@ -116,9 +149,9 @@ class Project:
         return "standards" if self.repo == ".github" else self.repo
 
 
-def read(register, path):
+def read(register, path, revision):
     return subprocess.check_output(
-        ["git", "--no-replace-objects", "-C", str(register), "show", f"{REVISION}:docs/{path}.md"]
+        ["git", "--no-replace-objects", "-C", str(register), "show", f"{revision}:docs/{path}.md"]
     ).decode("utf-8")
 
 
@@ -181,7 +214,7 @@ def requirements(project, projects):
         for code, label in (("R", "Required"), ("C", "When relevant")):
             if gates[code]:
                 lines.append(f'<p class="peers"><span>{label}</span> {" ".join(gates[code])}</p>')
-    lines.append(f'<p><a href="{DOCS}/DEPENDENCY_ARCHITECTURE.md#register">Check the conditions for each input</a></p>')
+    lines.append(f'<p><a href="{REGISTER}#register">Check the conditions for each input</a></p>')
     return "\n".join(lines)
 
 
@@ -257,7 +290,10 @@ def main():
                      help="local checkout of software-commons/.github")
     cli.add_argument("--write", action="store_true", help="replace the generated page after review")
     args = cli.parse_args()
-    projects = catalogue(read(args.architecture, "DOMAIN_CATALOG"), read(args.architecture, "DEPENDENCY_ARCHITECTURE"))
+    projects = catalogue(
+        read(args.architecture, "DOMAIN_CATALOG", REVISION),
+        read(args.architecture, "DEPENDENCY_ARCHITECTURE", REGISTER_REVISION),
+    )
     page = render(projects)
     if args.write:
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
