@@ -178,6 +178,24 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual(len(matches), 1)
                 self.assertEqual(page.links.count(matches[0]), 1)
 
+    def test_replay_links_use_the_reviewed_edition(self):
+        page = self.pages["/directory/"]
+        exercises = {
+            "algorithm-index": "7adf5e89cd5fc7e73f9798d095d1e8ad44ce8dbb/research/dfs-frames.md",
+            "capability-index": "17c1d2504c16b5e6078d8d5a280e96eec5f6b873/research/relation-contracts/README.md",
+            "format-index": "30457a7c3a29099d0d3bdcd362793de505de715c/README.md",
+            "platform-index": "a0ce9379a572382aa6ad43ec822988edee1cf9cc/docs/operations.md",
+            "runtime-index": "6f6703816fe46fdd2c8d900b2613152c135702f1/research/build-profile/README.md",
+            "software-atlas": "d3a8d93e4683eefe503f99f94eb254b75cc16cc8/examples/correction/README.md",
+            "specification-index": "5932fcf09b9cf8f3c81e1e80e4727df1483133ba/README.md",
+            "task-index": "8f86a7b9111d10138da4b0b1ce0c285843858295/examples/README.md",
+        }
+        for repo, suffix in exercises.items():
+            with self.subTest(repo=repo):
+                url = f"{directory.ORG}/{repo}/blob/{suffix}"
+                self.assertIn(url, page.projects[repo])
+                self.assertEqual(page.links.count(url), 1)
+
     def test_first_run_checkout_and_shells(self):
         page = self.pages["/try/"]
         self.assertIn("/try/", self.pages["/"].links)
