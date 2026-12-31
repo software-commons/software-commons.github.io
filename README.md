@@ -73,9 +73,13 @@ python -B -m unittest discover -s tests -v
 ```
 
 For another checkout location add `--architecture PATH` to the first
-command. The renderer reads Git objects from the exact revision in
-`tools/directory.py`. To adopt a newer review, check both registers at
-the new protected revision. Reconcile project names, counts, reviewed
+command. The renderer reads two protected Git revisions from
+`tools/directory.py`. The catalogue stays at the dated review in
+`REVISION`. The input rows, condition links and dependency guide use
+`REGISTER_REVISION`. The corrected guide identifies the triggering
+claim in column five. The earlier register remains available for replay
+with the original decisions. To change either pin, check that the two
+registers still agree. Reconcile project names, counts, reviewed
 versions, cross-project inputs, the review date in `tools/directory.html`
 and the home page count. Check each extra link in `LATER_WORK` against
 its exact project commit and file. Keep subsequent work separate from
