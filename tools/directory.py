@@ -44,13 +44,39 @@ ADOPTIONS = {
 LATER_WORK = {
     **{repo: ((revision, "ADOPTION.md", "Synthetic examples and checks"),)
        for repo, revision in ADOPTIONS.items()},
+    "computer-architecture-index": (
+        (ADOPTIONS["computer-architecture-index"], "ADOPTION.md", "Synthetic examples and checks"),
+        ("d6ba18830dcd158081e6247357b7090b7a720aaf", "research/cache_example/lesson.md", "Explain a cache miss"),
+    ),
     "data-model-index": (
         (ADOPTIONS["data-model-index"], "ADOPTION.md", "Synthetic examples and checks"),
+        ("578950e6a5f9a01e71c3a232334cc9680108e7bd", "research/gbfs-station-identity-findings.md", "Trace station IDs across two GBFS editions"),
         ("70031e5ca1723fe0bd21fb5a08de380c1b6f13dc", "README.md", "Check keys and missing values"),
+    ),
+    "engineering-practice-index": (
+        (ADOPTIONS["engineering-practice-index"], "ADOPTION.md", "Synthetic examples and checks"),
+        ("1623ff2379b25bf81769e8a41419ec330d5f4934", "research/swe-052/findings.md", "Compare two editions of SWE-052"),
     ),
     "failure-index": (
         (ADOPTIONS["failure-index"], "ADOPTION.md", "Synthetic examples and checks"),
+        ("eb88d7a930c46a16126fe185f5ebcc8bfec6efd6", "examples/attempt.md", "Follow a write after a timeout"),
         ("f0fce2310bb6da5787077ff1cc15199c3ce8d06b", "examples/README.md", "Test a replay interval"),
+    ),
+    "instructional-method-index": (
+        (ADOPTIONS["instructional-method-index"], "ADOPTION.md", "Synthetic examples and checks"),
+        ("fb909fe63490972fcc4cc0ee8f87dd4c2d6a21e1", "research/practice_example/lesson.md", "Practice a changed command"),
+    ),
+    "integration-index": (
+        (ADOPTIONS["integration-index"], "ADOPTION.md", "Synthetic examples and checks"),
+        ("88e49a0719fae077de123c9edba2684e3df991ff", "research/local-exchange.md", "Check identifiers after an interrupted write"),
+    ),
+    "interaction-pattern-index": (
+        (ADOPTIONS["interaction-pattern-index"], "ADOPTION.md", "Synthetic examples and checks"),
+        ("c18c2ddcf43a1ab119bdcbef2c623f618177fb1f", "research/save_example/lesson.md", "Identify which draft was saved"),
+    ),
+    "observation-index": (
+        (ADOPTIONS["observation-index"], "ADOPTION.md", "Synthetic examples and checks"),
+        ("b7d8730bd0d68fbc36e87852f2da14dfa4d80b3e", "research/response_example/lesson.md", "Compare survey response groups"),
     ),
     "runtime-index": (
         (ADOPTIONS["runtime-index"], "ADOPTION.md", "Synthetic examples and checks"),
@@ -70,6 +96,7 @@ LATER_WORK = {
     ),
     "workflow-index": (
         (ADOPTIONS["workflow-index"], "ADOPTION.md", "Synthetic examples and checks"),
+        ("c5066e6e8c8f5d1252840010a44f6d628b3a1adb", "research/README.md", "Replay an interrupted handoff"),
         ("8d5ed36936bfdabe7ab5ef4dbd1e569a352ac71a", "examples/README.md", "Test handoff and completion"),
     ),
     "workload-index": (
@@ -87,6 +114,7 @@ LATER_WORK = {
         ("0edece2281f1da18f424f93fb460f6070a34f684", "docs/offline.md", "Offline replay guide"),
     ),
     "computing-concept-index": (
+        ("fd6393d79a8ff274525557867b6099b34fd67387", "docs/operations.md", "Distinguish specialization from contrast"),
         ("e1c596d6a88b2372d7d5b716bff72aa7496a475e", "docs/history.md", "Replay identity history"),
         ("fc90bbf2762b5feaf759593e6b530878a7dfe2e8", "tools/read.py", "Name and sense lookup"),
     ),

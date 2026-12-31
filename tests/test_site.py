@@ -156,6 +156,28 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(len(adoptions), 15)
         self.assertCountEqual(adoptions, directory.ADOPTIONS)
 
+    def test_lessons_and_studies_are_project_specific(self):
+        page = self.pages["/directory/"]
+        paths = {
+            "computer-architecture-index": "research/cache_example/lesson.md",
+            "computing-concept-index": "docs/operations.md",
+            "data-model-index": "research/gbfs-station-identity-findings.md",
+            "engineering-practice-index": "research/swe-052/findings.md",
+            "failure-index": "examples/attempt.md",
+            "instructional-method-index": "research/practice_example/lesson.md",
+            "integration-index": "research/local-exchange.md",
+            "interaction-pattern-index": "research/save_example/lesson.md",
+            "observation-index": "research/response_example/lesson.md",
+            "workflow-index": "research/README.md",
+        }
+        for repo, path in paths.items():
+            with self.subTest(repo=repo):
+                links = page.projects[repo]
+                prefix = re.escape(f"{directory.ORG}/{repo}/blob/")
+                matches = [link for link in links if re.fullmatch(prefix + r"[0-9a-f]{40}/" + re.escape(path), link)]
+                self.assertEqual(len(matches), 1)
+                self.assertEqual(page.links.count(matches[0]), 1)
+
     def test_first_run_checkout_and_shells(self):
         page = self.pages["/try/"]
         self.assertIn("/try/", self.pages["/"].links)
