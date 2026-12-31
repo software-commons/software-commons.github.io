@@ -231,18 +231,18 @@ class SiteTests(unittest.TestCase):
         self.assertIn("/try/#install", self.pages["/directory/"].projects["commons-engine"])
         self.assertIn("#install", page.links)
         self.assertIn("#get-source", page.links)
-        self.assertIn("An earlier approval cannot cover 1.2.1", page.source)
+        self.assertIn("An earlier approval cannot cover 1.2.2", page.source)
         base = f"{directory.ORG}/commons-engine"
-        self.assertIn(f"{base}/releases/tag/v1.2.1", page.links)
-        pin = "470fb88751e9dc857f0b447f59bbc6a450b6377a"
+        self.assertIn(f"{base}/releases/tag/v1.2.2", page.links)
+        pin = "a46d472716d81fcac2eb318aaf10384d8b60cb9f"
         self.assertIn(f"<code>{pin}</code>", page.source)
-        self.assertIn(f"{base}/blob/{pin}/releases/1.2.1/README.md",
+        self.assertIn(f"{base}/blob/{pin}/releases/1.2.2/README.md",
                       self.pages["/directory/"].projects["commons-engine"])
-        for path in ("releases/1.2.1/SHA256SUMS", "releases/1.2.1/README.md",
+        for path in ("releases/1.2.2/SHA256SUMS", "releases/1.2.2/README.md",
                      "README.md#run-the-installed-examples-offline"):
             self.assertIn(f"{base}/blob/{pin}/{path}", page.links)
-        wheel = "software_commons_engine-1.2.1-py3-none-any.whl"
-        digest = "23348dcad9fa1f8ce1faef6c4f9ee45b66bfba6e9c6c187ba6f30594338b65b1"
+        wheel = "software_commons_engine-1.2.2-py3-none-any.whl"
+        digest = "6f11f562ff173fb702663e59869eafce88715fb356be0a387aa6cba1fe722d00"
         code = dict(re.findall(r'<pre><code id="(\w+)">(.*?)</code></pre>', page.source, re.S))
         self.assertEqual(shlex.split(code["verify"]), [
             "python", "-I", "-c",

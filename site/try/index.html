@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Try Commons Engine · Software Commons</title>
-  <meta name="description" content="Test a station rule with the original Commons Engine 1.2.0 source or verify and install the separate 1.2.1 Python wheel for offline use.">
+  <meta name="description" content="Test a station rule with the original Commons Engine 1.2.0 source or verify and install the separate 1.2.2 Python wheel for offline use.">
   <meta name="theme-color" content="#00164d">
   <link rel="canonical" href="https://software-commons.github.io/try/">
   <link rel="icon" href="/emblem.png" type="image/png">
@@ -31,7 +31,7 @@
     <div class="wrap lesson-title">
       <p class="kicker">Commons Engine</p>
       <h1>Run a rule offline</h1>
-      <p><a href="#get-source">Try the station example with 1.2.0</a> from source or <a href="#install">verify and install 1.2.1</a> in a separate environment. Choose one path.</p>
+      <p><a href="#get-source">Try the station example with 1.2.0</a> from source or <a href="#install">verify and install 1.2.2</a> in a separate environment. Choose one path.</p>
     </div>
   </header>
   <main id="main" tabindex="-1" class="wrap lesson">
@@ -84,19 +84,19 @@ git rev-parse HEAD</code></pre>
     <section id="install" tabindex="-1" aria-labelledby="wheel">
       <p class="kicker">Wheel</p>
       <div>
-        <h2 id="wheel">Install Commons Engine 1.2.1</h2>
+        <h2 id="wheel">Install Commons Engine 1.2.2</h2>
         <p>Use a fresh Python 3.11 or later environment outside any source checkout. The wheel includes two synthetic examples and needs no third-party runtime dependencies.</p>
-        <p class="note">Keep the original reader and approval together for every replay. The <a href="#get-source">station exercise</a> and <a href="/directory/#software-atlas">Atlas guide</a> use 1.2.0. Read the <a href="https://github.com/software-commons/commons-engine/blob/470fb88751e9dc857f0b447f59bbc6a450b6377a/releases/1.2.1/README.md">compatibility notes</a> before changing versions. An earlier approval cannot cover 1.2.1.</p>
+        <p class="note">Keep the original reader and approval together for every replay. The <a href="#get-source">station exercise</a> and <a href="/directory/#software-atlas">Atlas guide</a> use 1.2.0. Read the <a href="https://github.com/software-commons/commons-engine/blob/a46d472716d81fcac2eb318aaf10384d8b60cb9f/releases/1.2.2/README.md">compatibility notes</a> before changing versions. An earlier approval cannot cover 1.2.2.</p>
         <h3>Verify the download</h3>
-        <p>Check that the <a href="https://github.com/software-commons/commons-engine/releases/tag/v1.2.1">v1.2.1 GitHub release</a> points to commit <code>470fb88751e9dc857f0b447f59bbc6a450b6377a</code>. Download <code>software_commons_engine-1.2.1-py3-none-any.whl</code> into an empty folder.</p>
-        <p>Compare the SHA-256 in the command below with <a href="https://github.com/software-commons/commons-engine/blob/470fb88751e9dc857f0b447f59bbc6a450b6377a/releases/1.2.1/SHA256SUMS">SHA256SUMS in the protected source</a>. Stop if anything is missing or the commit or digest differs.</p>
+        <p>Check that the <a href="https://github.com/software-commons/commons-engine/releases/tag/v1.2.2">v1.2.2 GitHub release</a> points to commit <code>a46d472716d81fcac2eb318aaf10384d8b60cb9f</code>. Download <code>software_commons_engine-1.2.2-py3-none-any.whl</code> into an empty folder.</p>
+        <p>Compare the SHA-256 in the command below with <a href="https://github.com/software-commons/commons-engine/blob/a46d472716d81fcac2eb318aaf10384d8b60cb9f/releases/1.2.2/SHA256SUMS">SHA256SUMS in the protected source</a>. Stop if anything is missing or the commit or digest differs.</p>
         <p>Run this command in the download folder. Continue only if it prints <code>Verified</code>.</p>
-        <pre><code id="verify">python -I -c "import sys; from hashlib import sha256; from pathlib import Path; w = Path('software_commons_engine-1.2.1-py3-none-any.whl'); print('Verified') if sha256(w.read_bytes()).hexdigest() == '23348dcad9fa1f8ce1faef6c4f9ee45b66bfba6e9c6c187ba6f30594338b65b1' else sys.exit('Digest mismatch')"</code></pre>
+        <pre><code id="verify">python -I -c "import sys; from hashlib import sha256; from pathlib import Path; w = Path('software_commons_engine-1.2.2-py3-none-any.whl'); print('Verified') if sha256(w.read_bytes()).hexdigest() == '6f11f562ff173fb702663e59869eafce88715fb356be0a387aa6cba1fe722d00' else sys.exit('Digest mismatch')"</code></pre>
         <h3>Install offline</h3>
         <p>After a successful check, run each line in order. Stop on any error.</p>
-        <pre><code id="installwheel">python -I -m pip install --no-index --no-deps ./software_commons_engine-1.2.1-py3-none-any.whl
+        <pre><code id="installwheel">python -I -m pip install --no-index --no-deps ./software_commons_engine-1.2.2-py3-none-any.whl
 python -I -m commons_engine --version</code></pre>
-        <p>Expect <code>1.2.1</code>. Run the <a href="https://github.com/software-commons/commons-engine/blob/470fb88751e9dc857f0b447f59bbc6a450b6377a/README.md#run-the-installed-examples-offline">installed examples</a> without a checkout. Verifying the wheel does not qualify any dataset.</p>
+        <p>Expect <code>1.2.2</code>. Run the <a href="https://github.com/software-commons/commons-engine/blob/a46d472716d81fcac2eb318aaf10384d8b60cb9f/README.md#run-the-installed-examples-offline">installed examples</a> without a checkout. Verifying the wheel does not qualify any dataset.</p>
       </div>
     </section>
   </main>

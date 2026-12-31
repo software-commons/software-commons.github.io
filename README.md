@@ -40,12 +40,12 @@ change to this example. Other projects may require different reader pins.
 
 ## Maintain the wheel instructions
 
-The [1.2.1 installation section](site/try/index.html#install) is separate
+The [1.2.2 installation section](site/try/index.html#install) is separate
 from the 1.2.0 exercise. Before deploying it, confirm that the public
-[`v1.2.1` release](https://github.com/software-commons/commons-engine/releases/tag/v1.2.1)
+[`v1.2.2` release](https://github.com/software-commons/commons-engine/releases/tag/v1.2.2)
 points to the intended protected commit. Compare the tagged tree with the
-[pinned source](https://github.com/software-commons/commons-engine/tree/470fb88751e9dc857f0b447f59bbc6a450b6377a).
-Match the downloaded wheel, release checksum, source `releases/1.2.1/SHA256SUMS`
+[pinned source](https://github.com/software-commons/commons-engine/tree/a46d472716d81fcac2eb318aaf10384d8b60cb9f).
+Match the downloaded wheel, release checksum, source `releases/1.2.2/SHA256SUMS`
 and guide digest. Stop on any mismatch. Check the commands in a clean
 environment outside the checkout, including failure on a modified copy.
 The site tests check instructions offline. They cannot verify publication.
