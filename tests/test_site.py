@@ -226,6 +226,24 @@ class SiteTests(unittest.TestCase):
         self.assertIn("Adapter 1.1.2 candidate", page.source)
         self.assertIn("offline client requires Commons Engine 1.1.1", page.source)
 
+    def test_governance_edition_and_consumer_guides(self):
+        page = self.pages["/directory/"]
+        self.assertIn(f"{directory.ORG}/.github/releases/tag/governance-2026.12.31",
+                      page.projects["standards"])
+        self.assertIn("Adapter 1.1.3 records the CSV field size limit", page.source)
+        for project, document in (
+            ("standards", "docs/workflow-inventory/README.md"),
+            ("computing-concept-index", "docs/history.md"),
+            ("context-index", "docs/release.md"),
+            ("task-index", "examples/README.md"),
+        ):
+            with self.subTest(project=project):
+                self.assertTrue(any(url.endswith("/" + document)
+                                    for url in page.projects[project]))
+        for name in ("data-model-index", "specification-index", "software-atlas"):
+            with self.subTest(project=name):
+                self.assertTrue(any(path == "README.md" for _, path, _ in directory.LATER_WORK[name]))
+
     def test_dependency_navigation(self):
         page = self.pages["/directory/"]
         peers = {key: [a[1:] for a in urls if a.startswith("#")] for key, urls in page.projects.items()}
