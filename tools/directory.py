@@ -44,6 +44,10 @@ ADOPTIONS = {
 LATER_WORK = {
     **{repo: ((revision, "ADOPTION.md", "Synthetic examples and checks"),)
        for repo, revision in ADOPTIONS.items()},
+    "capability-index": (
+        (ADOPTIONS["capability-index"], "ADOPTION.md", "Synthetic examples and checks"),
+        ("17c1d2504c16b5e6078d8d5a280e96eec5f6b873", "research/relation-contracts/README.md", "Compare direct links and prerequisite order"),
+    ),
     "computer-architecture-index": (
         (ADOPTIONS["computer-architecture-index"], "ADOPTION.md", "Synthetic examples and checks"),
         ("d6ba18830dcd158081e6247357b7090b7a720aaf", "research/cache_example/lesson.md", "Explain a cache miss"),
@@ -80,6 +84,7 @@ LATER_WORK = {
     ),
     "runtime-index": (
         (ADOPTIONS["runtime-index"], "ADOPTION.md", "Synthetic examples and checks"),
+        ("6f6703816fe46fdd2c8d900b2613152c135702f1", "research/build-profile/README.md", "Compare two builds on the same day"),
         ("84ff3d89cc2dc4d8d3615253ae527e407b0c2de0", "research/m1/README.md", "Check two editions of the Python manual"),
     ),
     "software-design-index": (
@@ -104,6 +109,7 @@ LATER_WORK = {
         ("0ee6ca7788982a3b21b8d597616105020aff1203", "research/design-2/README.md", "Inspect the proposed peak study"),
     ),
     "algorithm-index": (
+        ("7adf5e89cd5fc7e73f9798d095d1e8ad44ce8dbb", "research/dfs-frames.md", "Compare discovery trees with identical visit orders"),
         ("d43a5aa8868a519a04fd5e1fa9917cefe59361e7", "research/sorting.md", "Sorting research"),
         ("cf76f033be41490b5d5f2bf330affa6b43ccc022", "OFFLINE.md", "Offline research kit"),
         ("71d661245c623a192db224d6f2ea4e19ed586d96", "TRACE_LAB.md", "Trace experiments"),
@@ -119,20 +125,24 @@ LATER_WORK = {
         ("fc90bbf2762b5feaf759593e6b530878a7dfe2e8", "tools/read.py", "Name and sense lookup"),
     ),
     "format-index": (
+        ("30457a7c3a29099d0d3bdcd362793de505de715c", "README.md", "Explain why a search omitted a profile"),
         ("c6558cb476336269965094e3a5085064b5c4d40b", "docs/mappings.md", "Adapter 1.1.3 and CSV replay"),
         ("6cfce75d0b046721db0375e5a1a38886be4b8e02", "docs/mappings.md", "Adapter 1.1.1 and replay"),
         ("9aedea57f5db204525d48827043c316f2c6c55d3", "README.md", "Adapter 1.1.2 candidate"),
     ),
     "task-index": (
+        ("8f86a7b9111d10138da4b0b1ce0c285843858295", "examples/README.md", "Try an evidence hold on one attempt"),
         ("3fb8dc33598342045c9a138ddda56363c7616d0a", "examples/README.md", "Save a task attempt"),
     ),
     "specification-index": (
+        ("5932fcf09b9cf8f3c81e1e80e4727df1483133ba", "README.md", "Trace the evidence behind a dated report"),
         ("f8500bb8f08c889cc49cdc36a2de58c9cf036d92", "README.md", "Look up a citation by date"),
     ),
     "context-index": (
         ("bbeec7f106ad9099354accc3734167537e883080", "docs/release.md", "Verify the candidate reader"),
     ),
     "platform-index": (
+        ("a0ce9379a572382aa6ad43ec822988edee1cf9cc", "docs/operations.md", "Check when a support answer must be withheld"),
         ("ee186ef47f5a3ed83da7f6d655b146177be7444b", "docs/acceptance.md", "Consumer checks"),
     ),
     ".github": (
@@ -149,6 +159,7 @@ LATER_WORK = {
         ("d2a537e8c39a3055716ddc756a975709299099d9", "tests/test_knowledge.py", "Input validation tests"),
     ),
     "software-atlas": (
+        ("d3a8d93e4683eefe503f99f94eb254b75cc16cc8", "examples/correction/README.md", "Recheck a scenario after a Task edition change"),
         ("d1024df93c1b3b369d51b49e9477787c1dbca627", "report.md", "Compare savings across tied leaders"),
         ("50f60f9ca83eaebc9f9d3e2b3123e2cb8029059a", "README.md", "Preference and cost example"),
         ("80c9c577e999411700209c6bd0df2f4d3053d3a4", "GUIDE.md", "Offline scenario guide"),
