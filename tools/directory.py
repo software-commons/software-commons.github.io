@@ -42,6 +42,10 @@ ADOPTIONS = {
 LATER_WORK = {
     **{repo: ((revision, "ADOPTION.md", "Synthetic examples and checks"),)
        for repo, revision in ADOPTIONS.items()},
+    "data-model-index": (
+        (ADOPTIONS["data-model-index"], "ADOPTION.md", "Synthetic examples and checks"),
+        ("70031e5ca1723fe0bd21fb5a08de380c1b6f13dc", "README.md", "Check keys and missing values"),
+    ),
     "algorithm-index": (
         ("d43a5aa8868a519a04fd5e1fa9917cefe59361e7", "research/sorting.md", "Sorting research"),
         ("cf76f033be41490b5d5f2bf330affa6b43ccc022", "OFFLINE.md", "Offline research kit"),
@@ -52,16 +56,28 @@ LATER_WORK = {
         ("0edece2281f1da18f424f93fb460f6070a34f684", "docs/offline.md", "Offline replay guide"),
     ),
     "computing-concept-index": (
+        ("e1c596d6a88b2372d7d5b716bff72aa7496a475e", "docs/history.md", "Replay identity history"),
         ("fc90bbf2762b5feaf759593e6b530878a7dfe2e8", "tools/read.py", "Name and sense lookup"),
     ),
     "format-index": (
+        ("c6558cb476336269965094e3a5085064b5c4d40b", "docs/mappings.md", "Adapter 1.1.3 and CSV replay"),
         ("6cfce75d0b046721db0375e5a1a38886be4b8e02", "docs/mappings.md", "Adapter 1.1.1 and replay"),
         ("9aedea57f5db204525d48827043c316f2c6c55d3", "README.md", "Adapter 1.1.2 candidate"),
+    ),
+    "task-index": (
+        ("3fb8dc33598342045c9a138ddda56363c7616d0a", "examples/README.md", "Save a task attempt"),
+    ),
+    "specification-index": (
+        ("f8500bb8f08c889cc49cdc36a2de58c9cf036d92", "README.md", "Look up a citation by date"),
+    ),
+    "context-index": (
+        ("bbeec7f106ad9099354accc3734167537e883080", "docs/release.md", "Verify the candidate reader"),
     ),
     "platform-index": (
         ("ee186ef47f5a3ed83da7f6d655b146177be7444b", "docs/acceptance.md", "Consumer checks"),
     ),
     ".github": (
+        ("fbb29b56fef12096d7030ff0f613f30acd3fed81", "docs/workflow-inventory/README.md", "Check 29 workflow configurations"),
         ("8e8063a44679bcb99b13ed9baf6e64e19577f041", "docs/inspect-index-adoption.md", "Adoption checks"),
         ("b5ce997999ea8942857f6c43311c594657a08318", "docs/check-bindings.md", "Dependency checks"),
     ),
@@ -73,6 +89,7 @@ LATER_WORK = {
         ("d2a537e8c39a3055716ddc756a975709299099d9", "tests/test_knowledge.py", "Input validation tests"),
     ),
     "software-atlas": (
+        ("50f60f9ca83eaebc9f9d3e2b3123e2cb8029059a", "README.md", "Preference and cost example"),
         ("80c9c577e999411700209c6bd0df2f4d3053d3a4", "GUIDE.md", "Offline scenario guide"),
     ),
 }
@@ -181,12 +198,14 @@ def entry(p, projects):
     extra = ""
     if later:
         extra = '\n                <p>Later work · ' + ' · '.join(later) + '</p>'
+    if p.repo == ".github":
+        extra += (f'\n                <p><a href="{repo}/releases/tag/governance-2026.12.31">Governance and workflows · 31 December 2026</a></p>')
     if p.repo == "commons-engine":
         extra += ('\n                <p><a href="/try/">Run the 1.2.0 example</a> · '
                   '<a href="/try/#install">Verify and install 1.2.1</a></p>')
     if p.repo == "format-index":
-        extra += ('\n                <p>Adapter 1.1.2 preserves spaces and tabs in enum values. '
-                  'It still needs separate review. The offline client requires Commons Engine 1.1.1.</p>')
+        extra += ('\n                <p>Adapter 1.1.3 records the CSV field size limit for replay. '
+                  'It remains a candidate. The offline client requires Commons Engine 1.1.1.</p>')
     return f'''        <li id="{p.anchor}" tabindex="-1">
           <details>
             <summary>
